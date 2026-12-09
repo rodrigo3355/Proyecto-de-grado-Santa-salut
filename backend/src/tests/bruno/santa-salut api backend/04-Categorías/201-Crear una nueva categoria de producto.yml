@@ -1,0 +1,65 @@
+info:
+  name: 201-Crear una nueva categoria de producto
+  type: http
+  seq: 2
+  tags:
+    - Categorías
+
+http:
+  method: POST
+  url: "{{baseUrl}}/categorias"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "ahumado",
+        "descripcion": "producto cárnico proveniente de china"
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const response = res.getBody();
+
+        if (response.id) {
+            bru.setEnvVar("categoriaId", response.id);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.nombre
+      operator: isDefined
+    - expression: res.body.nombre
+      operator: isString
+    - expression: res.body.nombre.length
+      operator: gt
+      value: "1"
+    - expression: res.body.descripcion
+      operator: isDefined
+    - expression: res.body.descripcion
+      operator: isString
+    - expression: res.body.descripcion.length
+      operator: gt
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,96 @@
+info:
+  name: 200-Actualizar session de caja
+  type: http
+  seq: 3
+  tags:
+    - Caja_Session
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/caja/session/:cajaSessionId"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  params:
+    - name: cajaSessionId
+      value: "{{cajaSessionId}}"
+      type: path
+      description: ID de session de caja
+  body:
+    type: json
+    data: |-
+      {
+        "cajaId": {{cajaId}},
+        "estado": "Abierto",
+        "montoInicial": 1000,
+        "montoFinal": 2500,
+        "totalIngresos": 1500,
+        "totalEgresos": 0,
+        "diferencia": 0,
+        "fechaApertura": "2026-05-10T09:00:00Z",
+        "fechaCierre": null
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.usuarioId
+      operator: isDefined
+    - expression: res.body.usuarioId
+      operator: isNumber
+    - expression: res.body.cajaId
+      operator: isDefined
+    - expression: res.body.cajaId
+      operator: isNumber
+    - expression: res.body.estado
+      operator: isDefined
+    - expression: res.body.estado
+      operator: eq
+      value: '"Abierto"'
+    - expression: res.body.montoInicial
+      operator: isDefined
+    - expression: parseFloat(res.body.montoInicial)
+      operator: gte
+      value: "0"
+    - expression: res.body.montoFinal
+      operator: isDefined
+    - expression: parseFloat(res.body.montoFinal)
+      operator: gte
+      value: "0"
+    - expression: res.body.totalIngresos
+      operator: isDefined
+    - expression: parseFloat(res.body.totalIngresos)
+      operator: gte
+      value: "0"
+    - expression: res.body.totalEgresos
+      operator: isDefined
+    - expression: parseFloat(res.body.totalEgresos)
+      operator: gte
+      value: "0"
+    - expression: res.body.diferencia
+      operator: isDefined
+    - expression: parseFloat(res.body.diferencia)
+      operator: gte
+      value: "0"
+    - expression: res.body.fechaApertura
+      operator: isDefined
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

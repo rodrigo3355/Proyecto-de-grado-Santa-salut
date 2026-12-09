@@ -1,0 +1,674 @@
+
+@use 'sass:color';
+@use '../variables' as *;
+@use '../mixins' as *;
+
+@include search-input;
+
+// ==========================================
+// CLIENTES PAGE
+// ==========================================
+
+.clientes-page {
+  .page-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: $yellow-primary;
+    display: inline-block;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 3px;
+      background: $yellow-primary;
+      margin-top: 4px;
+    }
+  }
+
+  .clientes-header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .loading-text {
+    color: $gray-light;
+    text-align: center;
+    padding: 1rem 0;
+  }
+}
+
+// ==========================================
+// TABLA DE CLIENTES
+// ==========================================
+
+.clientes-table-wrapper {
+  .table-header-info {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.75rem;
+
+    .clientes-count {
+      font-size: 0.8rem;
+      color: $gray-light;
+    }
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid rgba($white-soft, 0.08);
+  }
+
+  .clientes-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: $bg-card;
+    font-size: 0.9rem;
+
+    .deuda-badge {
+      display: inline-block;
+      padding: 0.2rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .deuda-zero {
+      background: rgba(74, 222, 128, 0.12);
+      color: #4ade80;
+    }
+
+    .deuda-positive {
+      background: rgba($yellow-primary, 0.12);
+      color: $yellow-primary;
+    }
+
+    .actions-header {
+      text-align: center;
+      min-width: 100px;
+    }
+  }
+}
+
+// ==========================================
+// MENSAJE DE TABLA VACÍA
+// ==========================================
+
+.empty-table-message {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: $bg-card;
+  border-radius: 16px;
+  border: 1px solid rgba($white-soft, 0.08);
+
+  span {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: $gray-light;
+    font-size: 1rem;
+  }
+}
+
+// ==========================================
+// CUENTA CORRIENTE - MODAL
+// ==========================================
+
+.cuenta-overlay {
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+}
+
+.cuenta-modal {
+  width: 100%;
+  max-width: 850px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #1c1c1e;
+  border: 1px solid rgba($yellow-primary, 0.18);
+  border-radius: 16px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.55);
+  animation: cuentaEntrada 0.22s ease;
+}
+
+@keyframes cuentaEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// ==========================================
+// HEADER
+// ==========================================
+
+.cuenta-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px 26px;
+  border-bottom: 1px solid rgba($white-soft, 0.07);
+  background: #202023;
+}
+
+.cuenta-header-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: $yellow-primary;
+  background: rgba($yellow-primary, 0.12);
+  border: 1px solid rgba($yellow-primary, 0.2);
+  border-radius: 13px;
+}
+
+.cuenta-header-info {
+  flex: 1;
+
+  .cuenta-eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: $yellow-primary;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+  }
+
+  h2 {
+    margin: 0;
+    color: $white;
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: #99999f;
+    font-size: 12px;
+  }
+}
+
+.cuenta-close {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a5a5aa;
+  background: #2a2a2d;
+  border: 1px solid rgba($white-soft, 0.08);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    color: $white;
+    background: #3a3a3e;
+  }
+}
+
+// ==========================================
+// BODY
+// ==========================================
+
+.cuenta-body {
+  padding: 24px 26px;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 10px;
+  }
+}
+
+// ==========================================
+// RESUMEN DE DEUDA
+// ==========================================
+
+.cuenta-resumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 23px 25px;
+  background: linear-gradient(115deg, #29251a, #302817);
+  border: 1px solid rgba($yellow-primary, 0.25);
+  border-radius: 13px;
+}
+
+.cuenta-resumen-info {
+  display: flex;
+  flex-direction: column;
+
+  .cuenta-resumen-label {
+    color: #c7a94c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+  }
+
+  strong {
+    margin: 8px 0;
+    color: $yellow-primary;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .cuenta-resumen-description {
+    color: #b9b3a4;
+    font-size: 12px;
+  }
+}
+
+.cuenta-resumen-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: $yellow-primary;
+  background: rgba($yellow-primary, 0.12);
+  border-radius: 15px;
+}
+
+// ==========================================
+// INFORMACIÓN DEL CLIENTE
+// ==========================================
+
+.cuenta-cliente,
+.cuenta-historial {
+  margin-top: 25px;
+}
+
+.cuenta-section-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 15px;
+  color: $yellow-primary;
+
+  h3 {
+    margin: 0;
+    color: $white;
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
+
+.cuenta-cliente-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cuenta-dato {
+  min-width: 0;
+  padding: 15px;
+  background: #252528;
+  border: 1px solid rgba($white-soft, 0.06);
+  border-radius: 10px;
+
+  span {
+    display: block;
+    margin-bottom: 8px;
+    color: #99999f;
+    font-size: 11px;
+  }
+
+  strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #eeeeef;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+// ==========================================
+// HISTORIAL DE MOVIMIENTOS
+// ==========================================
+
+.cuenta-historial-title {
+  .cuenta-total-movimientos {
+    margin-left: auto;
+    padding: 5px 10px;
+    color: #c7a94c;
+    background: rgba($yellow-primary, 0.1);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+}
+
+.cuenta-table-container {
+  overflow-x: auto;
+  background: #252528;
+  border: 1px solid rgba($white-soft, 0.07);
+  border-radius: 11px;
+}
+
+.cuenta-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead {
+    background: #2d2d30;
+
+    th {
+      padding: 14px 17px;
+      color: #929298;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .cuenta-monto-header {
+      text-align: right;
+    }
+  }
+
+  tbody {
+    tr {
+      border-top: 1px solid rgba($white-soft, 0.055);
+      transition: background 0.2s;
+
+      &:hover {
+        background: rgba($yellow-primary, 0.035);
+      }
+    }
+
+    td {
+      padding: 14px 17px;
+      color: #e5e5e7;
+      font-size: 12px;
+    }
+  }
+}
+
+// ==========================================
+// FECHA Y HORA
+// ==========================================
+
+.cuenta-fecha {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #a8a8ae;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  strong {
+    color: #e8e8e9;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #85858b;
+    font-size: 10px;
+  }
+}
+
+// ==========================================
+// TIPOS DE MOVIMIENTO
+// ==========================================
+
+.cuenta-tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &.abono {
+    color: #64d9a0;
+    background: rgba(46, 204, 113, 0.12);
+  }
+
+  &.cargo {
+    color: #ffbd59;
+    background: rgba(255, 167, 38, 0.12);
+  }
+
+  &.anulacion {
+    color: #ff7777;
+    background: rgba(244, 67, 54, 0.12);
+  }
+
+  &.otro {
+    color: #b6b6c0;
+    background: rgba(160, 160, 170, 0.12);
+  }
+}
+
+// ==========================================
+// MONTO
+// ==========================================
+
+.cuenta-monto {
+  color: $white !important;
+  font-size: 13px !important;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+// ==========================================
+// ESTADO DE CARGA
+// ==========================================
+
+.cuenta-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 170px;
+  color: #a5a5aa;
+
+  p {
+    margin: 0;
+    font-size: 12px;
+  }
+}
+
+.cuenta-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba($yellow-primary, 0.15);
+  border-top-color: $yellow-primary;
+  border-radius: 50%;
+  animation: cuentaGiro 0.8s linear infinite;
+}
+
+@keyframes cuentaGiro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==========================================
+// SIN MOVIMIENTOS
+// ==========================================
+
+.cuenta-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: 20px;
+  background: #252528;
+  border: 1px dashed rgba($white-soft, 0.12);
+  border-radius: 11px;
+  text-align: center;
+
+  strong {
+    margin-top: 12px;
+    color: #e5e5e7;
+    font-size: 13px;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: #929298;
+    font-size: 11px;
+  }
+}
+
+.cuenta-empty-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a1a1a8;
+  background: #303034;
+  border-radius: 50%;
+}
+
+// ==========================================
+// FOOTER
+// ==========================================
+
+.cuenta-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 26px;
+  background: #202023;
+  border-top: 1px solid rgba($white-soft, 0.07);
+
+  > span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #929298;
+    font-size: 11px;
+  }
+}
+
+.cuenta-btn-cerrar {
+  padding: 10px 19px;
+  color: #171717;
+  background: $yellow-primary;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    background: #ffb300;
+    transform: translateY(-1px);
+  }
+}
+
+// ==========================================
+// RESPONSIVE
+// ==========================================
+
+@media (max-width: 650px) {
+  .cuenta-overlay {
+    padding: 10px;
+  }
+
+  .cuenta-modal {
+    max-height: 95vh;
+  }
+
+  .cuenta-header {
+    padding: 17px;
+  }
+
+  .cuenta-header-info {
+    h2 {
+      font-size: 18px;
+    }
+  }
+
+  .cuenta-body {
+    padding: 18px 15px;
+  }
+
+  .cuenta-resumen {
+    padding: 18px;
+  }
+
+  .cuenta-resumen-info {
+    strong {
+      font-size: 27px;
+    }
+  }
+
+  .cuenta-cliente-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cuenta-table {
+    min-width: 520px;
+  }
+
+  .cuenta-footer {
+    padding: 14px 15px;
+  }
+
+  .cuenta-footer > span {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .cuenta-footer > span {
+    display: none;
+  }
+
+  .cuenta-btn-cerrar {
+    width: 100%;
+  }
+}

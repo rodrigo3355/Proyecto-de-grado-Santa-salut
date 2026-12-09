@@ -1,0 +1,47 @@
+info:
+  name: 200-Obtener rol
+  type: http
+  seq: 4
+  tags:
+    - Roles
+
+http:
+  method: GET
+  url: "{{baseUrl}}/roles/:rolId"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  params:
+    - name: rolId
+      value: "{{rolId}}"
+      type: path
+      description: ID del rol
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isDefined
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.nombre
+      operator: isDefined
+    - expression: res.body.nombre
+      operator: isString
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

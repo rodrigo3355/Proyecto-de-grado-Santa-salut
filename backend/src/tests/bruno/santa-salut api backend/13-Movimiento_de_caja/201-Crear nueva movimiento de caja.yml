@@ -1,0 +1,67 @@
+info:
+  name: 201-Crear nueva movimiento de caja
+  type: http
+  seq: 2
+  tags:
+    - Movimiento_de_caja
+
+http:
+  method: POST
+  url: "{{baseUrl}}/movimiento/caja"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  body:
+    type: json
+    data: |-
+      {
+        "cajaSessionId": {{cajaSessionId}},
+        "tipo": "Deposito",
+        "monto": 400000,
+        "descripcion": "Deposito de pago adelantado"
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const response = res.getBody();
+
+        if (response.id) {
+            bru.setEnvVar("movimientoCajaId", response.id);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.cajaSessionId
+      operator: isDefined
+    - expression: res.body.cajaSessionId
+      operator: isNumber
+    - expression: res.body.tipo
+      operator: isDefined
+    - expression: res.body.tipo
+      operator: isString
+    - expression: res.body.monto
+      operator: isDefined
+    - expression: res.body.descripcion
+      operator: isDefined
+    - expression: res.body.descripcion
+      operator: isString
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

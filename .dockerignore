@@ -1,0 +1,7 @@
+**/node_modules
+frontend/dist
+.git
+.idea
+**/*.env
+docker/certs/
+docker/db-data/

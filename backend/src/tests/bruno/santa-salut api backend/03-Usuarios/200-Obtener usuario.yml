@@ -1,0 +1,50 @@
+info:
+  name: 200-Obtener usuario
+  type: http
+  seq: 4
+  tags:
+    - Usuarios
+
+http:
+  method: GET
+  url: "{{baseUrl}}/usuarios/:usuarioId"
+  params:
+    - name: usuarioId
+      value: "{{usuarioId}}"
+      type: path
+      description: ID del usuario
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.nombre
+      operator: isDefined
+    - expression: res.body.nombre
+      operator: isString
+    - expression: res.body.email
+      operator: isDefined
+    - expression: res.body.email
+      operator: isString
+    - expression: res.body.rol
+      operator: isDefined
+    - expression: res.body.rol
+      operator: isString
+    - expression: res.body.activo
+      operator: isDefined
+    - expression: res.body.activo
+      operator: isBoolean
+    - expression: res.body.baneado
+      operator: isDefined
+    - expression: res.body.baneado
+      operator: isBoolean
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

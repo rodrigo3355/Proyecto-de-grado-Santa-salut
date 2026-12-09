@@ -1,0 +1,320 @@
+
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.sidebar {
+  width: 280px;
+  background: $bg-section;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  border-right: none;
+  box-shadow: $shadow-sm;
+  transition:
+    width 0.3s ease,
+    padding 0.3s ease,
+    transform $transition-normal;
+  z-index: 100;
+  overflow-x: hidden;
+  overflow-y: auto;
+  animation: slideInLeft 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  // Contenedor interno del componente Sidebar
+  .sidebar-inner {
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  // ----------------------------------------
+  // LOGO
+  // ----------------------------------------
+
+  .logo {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    animation: fadeInDown 0.6s ease;
+    white-space: nowrap;
+
+    span {
+      color: $yellow-primary;
+      font-weight: 700;
+      position: relative;
+      display: inline-block;
+      transition: text-shadow 0.3s ease;
+    }
+
+    &:hover span {
+      text-shadow: 0 0 8px rgba($yellow-primary, 0.8);
+    }
+  }
+
+  // ----------------------------------------
+  // USUARIO
+  // ----------------------------------------
+
+  .user-info {
+    background: rgba($yellow-primary, 0.1);
+    border-radius: 40px;
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 2rem;
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.4rem;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    border: 1px solid rgba($yellow-primary, 0.3);
+    backdrop-filter: blur(4px);
+    animation: fadeInUp 0.6s 0.1s both;
+
+    .user-name {
+      font-weight: 600;
+      color: $yellow-primary;
+      font-size: 0.8rem;
+    }
+
+    .user-role {
+      color: $white-soft;
+      font-size: 0.7rem;
+    }
+  }
+
+  // ----------------------------------------
+  // NAVEGACIÓN
+  // ----------------------------------------
+
+  nav {
+    flex: 1;
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        margin-bottom: 0.25rem;
+        opacity: 0;
+        animation: fadeInRight 0.4s forwards;
+
+        @for $i from 1 through 10 {
+          &:nth-child(#{$i}) {
+            animation-delay: #{0.05 * $i}s;
+          }
+        }
+
+        a {
+          display: flex;
+          align-items: center;
+          gap: 0.85rem;
+          padding: 0.7rem 1rem;
+          border-radius: 12px;
+          color: $white-soft;
+          transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+          font-weight: 500;
+          text-decoration: none;
+          position: relative;
+          overflow: hidden;
+          white-space: nowrap;
+
+          &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            background: rgba($yellow-primary, 0.15);
+            transition: width 0.3s ease;
+            z-index: -1;
+            border-radius: 12px;
+          }
+
+          svg {
+            flex-shrink: 0;
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            stroke: currentColor;
+          }
+
+          &:hover {
+            color: $white;
+            transform: translateX(4px);
+
+            &::before {
+              width: 100%;
+            }
+
+            svg {
+              stroke: $yellow-primary;
+              transform: scale(1.12) translateY(-1px);
+              filter: drop-shadow(0 2px 6px rgba($yellow-primary, 0.3));
+            }
+          }
+
+          &.active {
+            background: $yellow-primary;
+            color: $bg-dark;
+            font-weight: 600;
+            box-shadow: $glow-yellow;
+            transform: translateX(0);
+
+            &::before {
+              display: none;
+            }
+
+            svg {
+              stroke: $bg-dark;
+              transform: scale(1);
+              filter: none;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // ----------------------------------------
+  // CERRAR SESIÓN
+  // ----------------------------------------
+
+  .logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 40px;
+    padding: 0.7rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    color: $white-soft;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: fadeInUp 0.5s 0.3s both;
+    font-family: inherit;
+    font-size: inherit;
+    width: 100%;
+    white-space: nowrap;
+
+    svg {
+      flex-shrink: 0;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    &:hover {
+      background: rgba(220, 38, 38, 0.85);
+      color: white;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
+
+      svg {
+        transform: translateX(3px) scale(1.05);
+        filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.3));
+        stroke: white;
+      }
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  // ========================================
+  // MODO COMPACTO: SOLO VENTAS
+  // ========================================
+
+  &.sidebar--compact {
+    width: 76px;
+    padding: 1.2rem 0.55rem;
+
+    .sidebar-inner-compact {
+      align-items: center;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      margin: 0 auto 1.5rem;
+      border-radius: 12px;
+      background: rgba($yellow-primary, 0.1);
+      border: 1px solid rgba($yellow-primary, 0.2);
+    }
+
+    nav {
+      width: 100%;
+
+      ul {
+        width: 100%;
+
+        li {
+          width: 100%;
+          margin-bottom: 0.55rem;
+
+          a {
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            border-radius: 12px;
+
+            &:hover {
+              transform: translateY(-2px);
+            }
+
+            svg {
+              width: 20px;
+              height: 20px;
+            }
+          }
+        }
+      }
+    }
+
+    .sidebar-link-text {
+      display: none;
+    }
+
+    .logout-btn {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      margin: 1rem auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      gap: 0;
+    }
+  }
+
+  // ----------------------------------------
+  // MÓVIL
+  // ----------------------------------------
+
+  @include responsive(mobile) {
+    transform: translateX(-100%);
+    animation: none;
+
+    &.open {
+      transform: translateX(0);
+      animation: slideInLeft 0.4s ease;
+    }
+  }
+}

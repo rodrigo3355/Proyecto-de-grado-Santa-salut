@@ -1,0 +1,152 @@
+put:
+  summary: Actualizar una venta
+  tags:
+    - Ventas
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: ventaId
+      in: path
+      required: true
+      description: ID de la venta a actualizar
+      schema:
+        type: integer
+        example: 1
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - clienteId
+            - cajaSessionId
+            - fecha
+          properties:
+            clienteId:
+              type: integer
+              description: Identificador de cliente
+              example: 1
+            cajaSessionId:
+              type: integer
+              description: Identificador de session de caja
+              example: 1
+            fecha:
+              type: string
+              format: date-time
+              description: Fecha
+              example: 2026-03-30 21:09:49.047000 +00:00
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              clienteId:
+                type: integer
+                description: Identificador de cliente
+                example: 1
+              usuarioId:
+                type: integer
+                description: Identificador de usuario
+                example: 1
+              cajaSessionId:
+                type: integer
+                description: Identificador de session de caja
+                example: 1
+              fecha:
+                type: string
+                format: date-time
+                description: Fecha
+                example: 2026-03-30 21:09:49.047000 +00:00
+get:
+  summary: Obtener una venta
+  tags:
+    - Ventas
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: ventaId
+      in: path
+      required: true
+      description: ID de la venta
+      schema:
+        type: integer
+        example: 1
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - id
+              - usuarioNombre
+              - cajaSessionId
+              - fecha
+              - total
+              - metodoPago
+              - estado
+            properties:
+              id:
+                type: integer
+                description: Identificador de venta
+                example: 1
+              usuarioNombre:
+                type: string
+                description: Nombre del usuario (JOIN)
+                example: Juan Perez
+              cajaSessionId:
+                type: integer
+                description: Identificador de session de caja
+                example: 1
+              fecha:
+                type: string
+                format: date-time
+                description: Fecha
+                example: 2026-03-30 21:09:49.047000 +00:00
+              total:
+                type: number
+                description: Total de la venta
+                example: 90000
+              metodoPago:
+                type: string
+                description: Método con el que se cancelo la compra
+                example: Efectivo
+              estado:
+                type: string
+                description: Estado de la venta
+                example: Borrador
+              clienteId:
+                type: integer
+                description: Identificador de cliente
+                example: 1
+              clienteNombre:
+                type: string
+                description: Nombre del cliente (JOIN)
+                example: Consumidor Final
+              productos:
+                type: array
+                description: Detalle de productos de la venta
+                items:
+                  type: object
+                  properties:
+                    cantidad:
+                      type: integer
+                      description: Cantidad vendida
+                      example: 2
+                    precio:
+                      type: number
+                      description: Precio unitario
+                      example: 15000
+                    nombre:
+                      type: string
+                      description: Nombre del producto
+                      example: Coca-Cola 1L
+    '400':
+      description: problema de validación
+    '404':
+      description: no existe venta

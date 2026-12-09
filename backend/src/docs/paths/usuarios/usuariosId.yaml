@@ -1,0 +1,132 @@
+put:
+  summary: Actualizar usuario
+  tags:
+    - Usuarios
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: usuarioId
+      in: path
+      required: true
+      description: ID del usuario a actualizar
+      schema:
+        type: integer
+        example: 1
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - nombre
+            - email
+            - password
+            - rol
+            - activo
+            - baneado
+          properties:
+            nombre:
+              type: string
+              description: Nombre del usuario
+              example: dokuda
+            email:
+              type: string
+              description: Correo electrónico
+              example: Admin@salut.br
+            password:
+              type: string
+              format: password
+              description: contraseña
+              example: administrador
+            rolId:
+              type: integer
+              description: identificador del rol
+              example: 1
+            activo:
+              type: boolean
+              description: Estado de conexión
+              example: true
+            baneado:
+              type: boolean
+              description: Esta baneado
+              example: false
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                description: Identificador de usuario
+                example: 1
+              nombre:
+                type: string
+                description: Nombre del usuario
+                example: dokuda
+              rolId:
+                type: number
+                description: Identificador de rol
+                example: 1
+              activo:
+                type: boolean
+                description: Estado del usuario
+                example: true
+              baneado:
+                type: boolean
+                description: esta baneado el usuario
+                example: true
+get:
+  summary: Obtener usuario
+  tags:
+    - Usuarios
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: usuarioId
+      in: path
+      required: true
+      description: ID del usuario
+      schema:
+        type: integer
+        example: 1
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              nombre:
+                type: string
+                description: Nombre del usuario
+                example: Dokuda
+              email:
+                type: string
+                description: Correo electrónico
+                example: Admin@salut.br
+              rol:
+                type: string
+                description: Nombre del rol
+                example: Administrador
+              activo:
+                type: boolean
+                description: Estado
+                example: true
+              baneado:
+                type: boolean
+                description: Esta baneado
+                example: false
+    '400':
+      description: problema de validación
+    '404':
+      description: no existe usuario
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'
+

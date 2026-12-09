@@ -1,0 +1,46 @@
+info:
+  name: 404-Actualizar caja
+  type: http
+  seq: 5
+  tags:
+    - Caja
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/caja/:cajaId"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  params:
+    - name: cajaId
+      value: "99999"
+      type: path
+      description: ID del caja a actualizar
+  body:
+    type: json
+    data: "{}"
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "404"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.error
+      operator: isDefined
+    - expression: res.body.error.Default
+      operator: isArray
+    - expression: res.body.error.Default
+      operator: isNotEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

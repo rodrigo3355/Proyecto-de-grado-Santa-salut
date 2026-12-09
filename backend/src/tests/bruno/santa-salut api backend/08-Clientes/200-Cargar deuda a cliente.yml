@@ -1,0 +1,53 @@
+info:
+  name: 200-Cargar deuda a cliente
+  type: http
+  seq: 5
+  tags:
+    - Clientes
+
+http:
+  method: POST
+  url: "{{baseUrl}}/clientes/cargar-deuda"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  body:
+    type: json
+    data: |-
+      {
+        "clienteId": {{clienteId}},
+        "monto": 200
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.nombre
+      operator: isDefined
+    - expression: res.body.nombre
+      operator: isString
+    - expression: res.body.deuda
+      operator: isDefined
+    - expression: parseFloat(res.body.deuda)
+      operator: gte
+      value: "0"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

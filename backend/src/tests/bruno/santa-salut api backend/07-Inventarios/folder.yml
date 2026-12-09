@@ -1,0 +1,7 @@
+info:
+  name: 07-Inventarios
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

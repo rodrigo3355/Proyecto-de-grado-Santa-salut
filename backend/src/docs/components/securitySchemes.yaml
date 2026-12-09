@@ -1,0 +1,5 @@
+bearerAuth:
+  type: apiKey
+  in: header
+  name: x-auth
+  description: Autentificación JWT

@@ -1,0 +1,41 @@
+info:
+  name: 400-Iniciar session.
+  type: http
+  seq: 1
+  tags:
+    - Auth
+  docs: |-
+    Requiere backend con `SECRET_KEY`. Comprueba el contrato de error
+    `{error: {Default: [...]}}` cuando las credenciales no pasan la validación.
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/login"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "dokuda@salut.bo",
+        "password": "secreto123"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.error
+      operator: isDefined
+    - expression: res.body.error.Default
+      operator: isArray
+    - expression: res.body.error.Default
+      operator: isNotEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

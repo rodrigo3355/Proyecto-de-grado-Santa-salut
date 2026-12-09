@@ -1,0 +1,16 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.card {
+  background: $bg-card;
+  border-radius: 24px;
+  padding: 1.5rem;
+  box-shadow: $shadow-sm;
+  transition: all $transition-normal;
+  @include card-hover;
+  
+  h3 {
+    color: $yellow-primary;
+    margin-bottom: 0.75rem;
+  }
+}

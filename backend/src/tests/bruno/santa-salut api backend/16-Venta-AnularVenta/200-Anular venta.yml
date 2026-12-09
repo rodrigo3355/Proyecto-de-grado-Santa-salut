@@ -1,0 +1,50 @@
+info:
+  name: 200-Anular venta
+  type: http
+  seq: 1
+  tags:
+    - Ventas
+
+http:
+  method: POST
+  url: "{{baseUrl}}/ventas/:ventaId/anular"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  params:
+    - name: ventaId
+      value: "{{ventaId}}"
+      type: path
+      description: ID de la venta
+  body:
+    type: json
+    data: |-
+      {
+        "motivo": "Devolución solicitada por el cliente"
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.ok
+      operator: isDefined
+    - expression: res.body.ok
+      operator: isTruthy
+    - expression: res.body.mensaje
+      operator: eq
+      value: '"Venta anulada"'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

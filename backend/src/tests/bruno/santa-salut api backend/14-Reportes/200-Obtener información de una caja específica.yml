@@ -1,0 +1,47 @@
+info:
+  name: 200-Obtener información de una caja específica
+  type: http
+  seq: 2
+  tags:
+    - Reportes
+
+http:
+  method: GET
+  url: "{{baseUrl}}/reportes/caja/:cajaId"
+  params:
+    - name: cajaId
+      value: "{{cajaId}}"
+      type: path
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.nombre
+      operator: isDefined
+    - expression: res.body.nombre
+      operator: isString
+    - expression: res.body.rol
+      operator: isDefined
+    - expression: res.body.rol
+      operator: isString
+    - expression: res.body.fechaApertura
+      operator: isDefined
+    - expression: res.body.montoInicial
+      operator: isDefined
+    - expression: res.body.totalIngresos
+      operator: isDefined
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

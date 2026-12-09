@@ -1,0 +1,73 @@
+put:
+  summary: Actualizar rol
+  tags:
+    - Roles
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: rolId
+      in: path
+      required: true
+      description: ID del rol a actualizar
+      schema:
+        type: integer
+        example: 1
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - nombre
+          properties:
+            nombre:
+              type: string
+              description: nombre del rol
+              example: administrador
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 1
+              nombre:
+                type: string
+                example: Administrador
+get:
+  summary: Obtener rol
+  tags:
+    - Roles
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: rolId
+      in: path
+      required: true
+      description: ID del rol
+      schema:
+        type: integer
+        example: 1
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 1
+              nombre:
+                type: string
+                example: Administrador
+    '400':
+      description: problema de validación
+    '404':
+      description: No existe el rol consultada

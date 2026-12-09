@@ -1,0 +1,60 @@
+info:
+  name: 201-Crear nuevo producto
+  type: http
+  seq: 2
+  tags:
+    - Productos
+
+http:
+  method: POST
+  url: "{{baseUrl}}/productos"
+  body:
+    type: json
+    data: |-
+      { 
+        "categoriaId": {{categoriaId}},
+        "nombre": "carne premium maxima",
+        "descripcion": "la mejor carne siempre",
+        "precioVenta": 870000
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const response = res.getBody();
+
+        if (response.id) {
+            bru.setEnvVar("productoId", response.id);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.categoriaId
+      operator: isDefined
+    - expression: res.body.categoriaId
+      operator: isNumber
+    - expression: res.body.nombre
+      operator: isDefined
+    - expression: res.body.nombre
+      operator: isString
+    - expression: res.body.descripcion
+      operator: isDefined
+    - expression: res.body.descripcion
+      operator: isString
+    - expression: res.body.precioVenta
+      operator: isDefined
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

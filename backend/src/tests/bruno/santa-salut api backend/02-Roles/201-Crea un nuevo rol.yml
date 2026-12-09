@@ -1,0 +1,56 @@
+info:
+  name: 201-Crea un nuevo rol
+  type: http
+  seq: 2
+  tags:
+    - Roles
+
+http:
+  method: POST
+  url: "{{baseUrl}}/roles"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Administrador2"
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const response = res.getBody();
+
+        if (response.id) {
+            bru.setEnvVar("rolId", response.id);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body
+      operator: isDefined
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.nombre
+      operator: isDefined
+    - expression: res.body.nombre
+      operator: isString
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

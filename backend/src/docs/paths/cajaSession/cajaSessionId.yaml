@@ -1,0 +1,130 @@
+put:
+  summary: Actualizar session de caja
+  tags:
+    - Caja Session
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: cajaSessionId
+      in: path
+      required: true
+      description: ID de session de caja
+      schema:
+        type: integer
+        example: 123
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - cajaId
+            - estado
+            - montoInicial
+            - montoFinal
+            - totalIngresos
+            - totalEgresos
+            - diferencia
+            - fechaApertura
+            - fechaCierre
+          properties:
+            cajaId:
+              type: integer
+              description: ID de la caja
+              example: 1
+            estado:
+              type: string
+              description: Estado de la sesión
+              example: "cerrada"
+            montoInicial:
+              type: number
+              format: float
+              description: Monto inicial de la caja
+              example: 1000.00
+            montoFinal:
+              type: number
+              format: float
+              description: Monto final de la caja
+              example: 2500.00
+            totalIngresos:
+              type: number
+              format: float
+              description: Total de ingresos
+              example: 1500.00
+            totalEgresos:
+              type: number
+              format: float
+              description: Total de egresos
+              example: 0.00
+            diferencia:
+              type: number
+              format: float
+              description: Diferencia calculada
+              example: 0.00
+            fechaApertura:
+              type: string
+              format: date-time
+              description: Fecha y hora de apertura
+              example: "2026-05-10T09:00:00Z"
+            fechaCierre:
+              type: string
+              format: date-time
+              description: Fecha y hora de cierre
+              example: "2026-05-10T18:00:00Z"
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - id
+              - usuarioId
+            properties:
+              id:
+                type: integer
+                description: Identificador de caja
+                example: 1
+              usuarioId:
+                type: string
+                description: Nombre del usuario (JOIN, workaround)
+                example: Juan Perez
+get:
+  summary: Obtener session de caja
+  tags:
+    - Caja Session
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: cajaSessionId
+      in: path
+      required: true
+      description: ID de session de caja
+      schema:
+        type: integer
+        example: 123
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - id
+              - usuarioId
+            properties:
+              id:
+                type: integer
+                description: Identificador de caja
+                example: 1
+              usuarioId:
+                type: string
+                description: Nombre del usuario (JOIN, workaround)
+                example: Juan Perez
+    '400':
+      description: problema de validación
+    '404':
+      description: no existe session de caja

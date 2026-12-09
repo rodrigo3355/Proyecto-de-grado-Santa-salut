@@ -1,0 +1,111 @@
+post:
+  summary: Crea una venta
+  tags:
+    - Ventas
+  security:
+    - bearerAuth: [ ]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - cajaSessionId
+            - fecha
+          properties:
+            clienteId:
+              type: integer
+              description: Identificador de cliente (opcional, se asigna Consumidor Final por defecto)
+              example: 1
+            cajaSessionId:
+              type: integer
+              description: Identificador de session de caja
+              example: 1
+            fecha:
+              type: string
+              format: date-time
+              description: Fecha y hora de la venta
+              example: 2026-03-30 21:09:49.047000 +00:00
+  responses:
+    '201':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                description: identificador de venta
+                example: 1
+              cajaSessionId:
+                type: integer
+                description: Identificador de session de caja
+                example: 1
+              fecha:
+                type: string
+                format: date
+                description: Fecha
+                example: 2026-03-30 21:09:49.047000 +00:00
+get:
+  summary: Obtiene una lista de ventas
+  tags:
+    - Ventas
+  security:
+    - bearerAuth: [ ]
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              type: object
+              required:
+                - id
+                - usuarioNombre
+                - cajaSessionId
+                - fecha
+                - total
+                - metodoPago
+                - estado
+              properties:
+                id:
+                  type: integer
+                  description: Identificador de venta
+                  example: 1
+                usuarioNombre:
+                  type: string
+                  description: Nombre del usuario (JOIN)
+                  example: Juan Perez
+                cajaSessionId:
+                  type: integer
+                  description: Identificador de session de caja
+                  example: 1
+                fecha:
+                  type: string
+                  format: date-time
+                  description: Fecha y hora de la venta
+                  example: 2026-03-30 21:09:49.047000 +00:00
+                total:
+                  type: number
+                  description: Total de la venta
+                  example: 90000
+                metodoPago:
+                  type: string
+                  description: Método con el que se cancelo la compra
+                  example: Efectivo
+                estado:
+                  type: string
+                  description: Estado de la venta
+                  example: Borrador
+                clienteId:
+                  type: integer
+                  description: Identificador de cliente
+                  example: 1
+                clienteNombre:
+                  type: string
+                  description: Nombre del cliente (JOIN)
+                  example: Consumidor Final

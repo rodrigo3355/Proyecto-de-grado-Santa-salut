@@ -1,0 +1,86 @@
+get:
+  summary: Obtener una lista de session de caja
+  tags:
+    - Caja Session
+  security:
+    - bearerAuth: [ ]
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              type: object
+              required:
+                - id
+                - usuarioId
+              properties:
+                id:
+                  type: integer
+                  description: Identificador de caja
+                  example: 1
+                usuarioId:
+                  type: string
+                  description: Nombre del usuario (JOIN, workaround backend devuelve nombre en vez de ID)
+                  example: Juan Perez
+    '400':
+      description: problema de validación
+    '404':
+      description: no existe session de caja
+post:
+  summary: Crear nueva session de caja
+  tags:
+    - Caja Session
+  security:
+    - bearerAuth: [ ]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - cajaId
+            - montoInicial
+            - fechaApertura
+          properties:
+            cajaId:
+              type: integer
+              description: Identificador de caja
+              example: 1
+            montoInicial:
+              type: number
+              description: Monto inicial de la session de caja
+              example: 1
+            fechaApertura:
+              type: string
+              format: datetime
+              description: fecha de apertura
+              example: "2026-04-04 23:37:40.352402 +00:00"
+  responses:
+    '201':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - id
+              - montoInicial
+              - fechaApertura
+            properties:
+              id:
+                type: integer
+                description: Identificador de caja
+                example: 1
+              montoInicial:
+                type: number
+                description: Monto inicial de la session de caja
+                example: 1
+              fechaApertura:
+                type: string
+                format: datetime
+                description: fecha de apertura
+                example: "2026-04-04 23:37:40.352402 +00:00"

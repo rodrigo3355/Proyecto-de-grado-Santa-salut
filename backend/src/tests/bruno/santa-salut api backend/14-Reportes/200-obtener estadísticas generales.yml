@@ -1,0 +1,73 @@
+info:
+  name: 200-obtener estadísticas generales
+  type: http
+  seq: 1
+  tags:
+    - Reportes
+
+http:
+  method: GET
+  url: "{{baseUrl}}/reportes/estadisticas"
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.ventasHoy
+      operator: isDefined
+    - expression: res.body.ventasMes
+      operator: isDefined
+    - expression: res.body.clientesDeuda
+      operator: isDefined
+    - expression: res.body.stockBajo
+      operator: isDefined
+    - expression: res.body.totalTop
+      operator: isDefined
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Estadísticas obtenidas exitosamente
+    request:
+      url: "{{baseUrl}}/reportes/estadisticas"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "ventasHoy": 200,
+            "ventasMes": 500,
+            "clientesDeuda": 10,
+            "totalTop": [
+              "Producto A",
+              "Producto B",
+              "Producto C",
+              "Producto D",
+              "Producto E"
+            ],
+            "ventasUltimoDias": [
+              [
+                "12500",
+                "2026-04-10"
+              ],
+              [
+                "8900",
+                "2026-04-09"
+              ]
+            ]
+          }

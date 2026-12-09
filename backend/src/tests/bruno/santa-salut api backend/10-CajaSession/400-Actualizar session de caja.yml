@@ -1,0 +1,59 @@
+info:
+  name: 400-Actualizar session de caja
+  type: http
+  seq: 5
+  tags:
+    - Caja_Session
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/caja/session/:cajaSessionId"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  params:
+    - name: cajaSessionId
+      value: "{{cajaSessionId}}"
+      type: path
+      description: ID de session de caja
+  body:
+    type: json
+    data: |-
+      {
+        "cajaId": {{cajaId}},
+        "estado": "",
+        "montoInicial": -1000,
+        "montoFinal": 2500,
+        "totalIngresos": 1500,
+        "totalEgresos": 0,
+        "diferencia": 0,
+        "fechaApertura": "2026-05-10T09:00:00Z",
+        "fechaCierre": "2026-05-10T18:00:00Z"
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+    - expression: res.body
+      operator: isDefined
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.error
+      operator: isDefined
+    - expression: res.body.error.estado
+      operator: isArray
+    - expression: res.body.error.estado
+      operator: isNotEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,25 @@
+info:
+  name: cerrar caja session
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/caja/session/:cajaSessionId/cerrar"
+  params:
+    - name: cajaSessionId
+      value: "{{cajaSessionId}}"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "montoFinal": 1000
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

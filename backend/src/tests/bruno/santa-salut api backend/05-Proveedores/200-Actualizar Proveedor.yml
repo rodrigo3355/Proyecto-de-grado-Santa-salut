@@ -1,0 +1,54 @@
+info:
+  name: 200-Actualizar Proveedor
+  type: http
+  seq: 3
+  tags:
+    - Proveedores
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/proveedores/:proveedorId"
+  params:
+    - name: proveedorId
+      value: "{{proveedorId}}"
+      type: path
+      description: ID del proveedor a actualizar
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "dokuda",
+        "ci": "12345678-b",
+        "telefono": "77712345"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.nombre
+      operator: isDefined
+    - expression: res.body.nombre
+      operator: isString
+    - expression: res.body.ci
+      operator: isDefined
+    - expression: res.body.ci
+      operator: isString
+    - expression: res.body.telefono
+      operator: isDefined
+    - expression: res.body.telefono
+      operator: isString
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

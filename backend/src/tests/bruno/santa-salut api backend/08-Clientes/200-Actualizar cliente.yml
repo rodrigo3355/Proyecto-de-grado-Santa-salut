@@ -1,0 +1,54 @@
+info:
+  name: 200-Actualizar cliente
+  type: http
+  seq: 3
+  tags:
+    - Clientes
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/clientes/:clienteId"
+  params:
+    - name: clienteId
+      value: "{{clienteId}}"
+      type: path
+      description: ID del cliente a actualizar
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "dokuda",
+        "ci": "123456789-a",
+        "telefono": "123456789"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.nombre
+      operator: isDefined
+    - expression: res.body.nombre
+      operator: isString
+    - expression: res.body.ci
+      operator: isDefined
+    - expression: res.body.ci
+      operator: isString
+    - expression: res.body.telefono
+      operator: isDefined
+    - expression: res.body.deuda
+      operator: isDefined
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

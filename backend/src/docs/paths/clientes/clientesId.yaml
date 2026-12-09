@@ -1,0 +1,112 @@
+put:
+  summary: Actualizar cliente
+  tags:
+    - Clientes
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: clienteId
+      in: path
+      required: true
+      description: ID del cliente a actualizar
+      schema:
+        type: integer
+        example: 1
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - nombre
+            - ci
+            - telefono
+          properties:
+            nombre:
+              type: string
+              description: Nombre del cliente
+              example: dokuda
+            ci:
+              type: string
+              description: Cedula de identidad
+              example: 12345678
+            telefono:
+              type: string
+              description: Teléfono del cliente
+              example: "77712345"
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: number
+                description: Cedula de identidad
+                example: 12345678
+              nombre:
+                type: string
+                description: Nombre del cliente
+                example: dokuda
+              ci:
+                type: string
+                description: Cedula de identidad
+                example: "12345678"
+              telefono:
+                type: string
+                description: Telefono
+                example: "77712345"
+              deuda:
+                type: number
+                description: deuda del cliente
+                example: 0
+get:
+  summary: Obtener cliente
+  tags:
+    - Clientes
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: clienteId
+      in: path
+      required: true
+      description: ID del cliente
+      schema:
+        type: integer
+        example: 1
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              nombre:
+                type: string
+                description: Nombre del cliente
+                example: dokuda
+              ci:
+                type: string
+                description: Cedula de identidad
+                example: "12345678"
+              telefono:
+                type: string
+                description: Telefono
+                example: "77712345"
+              deuda:
+                type: number
+                description: deuda del cliente
+                example: 0
+            required:
+              - nombre
+              - ci
+              - telefono
+              - deuda
+    '400':
+      description: problema de validación
+    '404':
+      description: no existe cliente

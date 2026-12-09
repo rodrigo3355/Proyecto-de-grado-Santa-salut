@@ -1,0 +1,82 @@
+post:
+  summary: Cerrar sesión de caja
+  tags:
+    - Caja Session
+  parameters:
+    - name: cajaSessionId
+      in: path
+      required: true
+      description: ID de la sesión de caja
+      schema:
+        type: integer
+        minimum: 1
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - montoFinal
+          properties:
+            montoFinal:
+              type: number
+              format: double
+              description: Monto contado físicamente por el cajero
+              example: 2500.00
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - id
+              - estado
+              - montoFinal
+              - diferencia
+            properties:
+              id:
+                type: integer
+              usuarioId:
+                type: integer
+              cajaId:
+                type: integer
+              estado:
+                type: string
+                example: Cerrada
+              montoInicial:
+                type: number
+                format: double
+              montoFinal:
+                type: number
+                format: double
+              totalIngresos:
+                type: number
+                format: double
+              totalEgresos:
+                type: number
+                format: double
+              diferencia:
+                type: number
+                format: double
+                description: Puede ser negativa
+              fechaApertura:
+                type: string
+                format: date-time
+              fechaCierre:
+                type: string
+                format: date-time
+    '400':
+      description: problema de validación o sesión ya cerrada
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'
+    '404':
+      description: no existe la sesión de caja
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'

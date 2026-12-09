@@ -1,0 +1,65 @@
+info:
+  name: 200-Actualizar inventario
+  type: http
+  seq: 3
+  tags:
+    - Inventarios
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/inventarios/:inventarioId"
+  params:
+    - name: inventarioId
+      value: "{{inventarioId}}"
+      type: path
+      description: ID del inventario a actualizar
+  body:
+    type: json
+    data: |-
+      {
+        "productoId": {{productoId}},
+        "proveedorId": {{proveedorId}},
+        "costoUnitario": 30.4,
+        "cantidadInicial": 30,
+        "cantidadDisponible": 10,
+        "fechaVencimiento": "2027-04-06T20:11:25.426Z"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.productoId
+      operator: isDefined
+    - expression: res.body.productoId
+      operator: isNumber
+    - expression: res.body.proveedorId
+      operator: isDefined
+    - expression: res.body.proveedorId
+      operator: isNumber
+    - expression: res.body.costoUnitario
+      operator: isDefined
+    - expression: res.body.cantidadInicial
+      operator: isDefined
+    - expression: res.body.cantidadInicial
+      operator: isNumber
+    - expression: res.body.cantidadDisponible
+      operator: isDefined
+    - expression: res.body.cantidadDisponible
+      operator: isNumber
+    - expression: res.body.fechaVencimiento
+      operator: isDefined
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

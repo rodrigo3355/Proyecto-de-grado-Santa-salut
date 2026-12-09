@@ -1,0 +1,3 @@
+get:
+  parameters: [ { in: query, name: dias, required: true, schema: { type: integer } } ]
+  responses: { '200': { description: OK } }

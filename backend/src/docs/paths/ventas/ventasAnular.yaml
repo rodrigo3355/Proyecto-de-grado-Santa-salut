@@ -1,0 +1,61 @@
+post:
+  summary: Anular venta
+  tags:
+    - Ventas
+  parameters:
+    - name: ventaId
+      in: path
+      required: true
+      description: ID de la venta
+      schema:
+        type: integer
+        minimum: 1
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - motivo
+          properties:
+            motivo:
+              type: string
+              maxLength: 500
+              description: Motivo de la anulación
+              example: Devolución solicitada por el cliente
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - ok
+              - mensaje
+            properties:
+              ok:
+                type: boolean
+                example: true
+              mensaje:
+                type: string
+                example: Venta anulada
+    '400':
+      description: la venta no está completada o el ID es inválido
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'
+    '404':
+      description: no existe la venta
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'
+    '409':
+      description: la venta ya está anulada o no se puede revertir la deuda
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'

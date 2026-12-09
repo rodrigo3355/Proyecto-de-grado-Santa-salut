@@ -1,0 +1,42 @@
+post:
+  summary: Cargar deuda a cliente
+  tags:
+    - Clientes
+  security:
+    - bearerAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - clienteId
+            - monto
+          properties:
+            clienteId:
+              type: integer
+              description: ID del cliente
+              example: 1
+            monto:
+              type: number
+              description: Monto a cargar
+              example: 50
+  responses:
+    200:
+      description: Deuda actualizada
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+              nombre:
+                type: string
+              deuda:
+                type: number
+    400:
+      description: Error de validación
+    404:
+      description: Cliente no encontrado

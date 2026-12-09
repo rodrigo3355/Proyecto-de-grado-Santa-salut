@@ -1,0 +1,25 @@
+@use './variables' as *;
+@use './mixins' as *;
+@use './global' as *;
+@use './animations' as *;
+
+@use './components/buttons' as *;
+@use './components/tables' as *;
+@use './components/forms' as *;
+@use './components/modals' as *;
+@use './components/notifications' as *;
+@use './components/cards' as *;
+
+@use './layouts/sidebar' as *;
+@use './layouts/dashboard' as *;
+
+@use './features/clientes' as *;
+@use './features/productos' as *;
+@use './features/categorias' as *;
+@use './features/proveedores' as *;
+@use './features/stock' as *;
+@use './features/usuarios' as *;
+@use './features/stats' as *;
+@use './features/caja' as *;
+@use './features/ventas' as *;
+@use './features/historial' as *;

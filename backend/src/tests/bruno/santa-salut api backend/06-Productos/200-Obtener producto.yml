@@ -1,0 +1,53 @@
+info:
+  name: 200-Obtener producto
+  type: http
+  seq: 4
+  tags:
+    - Productos
+
+http:
+  method: GET
+  url: "{{baseUrl}}/productos/:productoId"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  params:
+    - name: productoId
+      value: "{{productoId}}"
+      type: path
+      description: ID de producto
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.categoriaId
+      operator: isDefined
+    - expression: res.body.categoriaId
+      operator: isNumber
+    - expression: res.body.nombre
+      operator: isDefined
+    - expression: res.body.nombre
+      operator: isString
+    - expression: res.body.descripcion
+      operator: isDefined
+    - expression: res.body.descripcion
+      operator: isString
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

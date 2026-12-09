@@ -1,0 +1,43 @@
+info:
+  name: 400-Actualizar categoria
+  type: http
+  seq: 7
+  tags:
+    - Categorías
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/categorias/:categoriaId"
+  params:
+    - name: categoriaId
+      value: "{{categoriaId}}"
+      type: path
+      description: ID de la categoria a actualizar
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "",
+        "descripcion": ""
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.error
+      operator: isDefined
+    - expression: res.body.error.nombre
+      operator: isArray
+    - expression: res.body.error.nombre
+      operator: isNotEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

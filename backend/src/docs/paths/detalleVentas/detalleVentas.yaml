@@ -1,0 +1,113 @@
+get:
+  summary: Obtener listado de detalle de venta
+  tags:
+    - Detalle de venta
+  security:
+    - bearerAuth: [ ]
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  description: ID del detalle de venta
+                  example: 1
+                ventaId:
+                  type: integer
+                  description: ID de la venta
+                  example: 1
+                productoId:
+                  type: integer
+                  description: ID del producto
+                  example: 5
+                inventarioId:
+                  type: integer
+                  description: ID del inventario
+                  example: 10
+                cantidad:
+                  type: integer
+                  description: Cantidad del producto
+                  example: 2
+                precioUnitario:
+                  type: integer
+                  description: Precio unitario del producto
+                  example: 15000
+post:
+  summary: Crear nuevo detalle de venta
+  tags:
+    - Detalle de venta
+  security:
+    - bearerAuth: [ ]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - ventaId
+            - productoId
+            - inventarioId
+            - cantidad
+            - precioUnitario
+          properties:
+            ventaId:
+              type: integer
+              description: ID de la venta
+              example: 1
+            productoId:
+              type: integer
+              description: ID del producto
+              example: 5
+            inventarioId:
+              type: integer
+              description: ID del inventario
+              example: 10
+            cantidad:
+              type: integer
+              description: Cantidad del producto
+              example: 2
+            precioUnitario:
+              type: integer
+              description: Precio unitario del producto
+              example: 15000
+  responses:
+    '201':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                description: ID del detalle de venta
+                example: 1
+              ventaId:
+                type: integer
+                description: ID de la venta
+                example: 1
+              productoId:
+                type: integer
+                description: ID del producto
+                example: 5
+              inventarioId:
+                type: integer
+                description: ID del inventario
+                example: 10
+              cantidad:
+                type: integer
+                description: Cantidad del producto
+                example: 2
+              precioUnitario:
+                type: integer
+                description: Precio unitario del producto
+                example: 15000
+    '400':
+      description: Error de validación

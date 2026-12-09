@@ -1,0 +1,47 @@
+info:
+  name: 200-Obtener session de caja
+  type: http
+  seq: 3
+  tags:
+    - Caja_Session
+
+http:
+  method: GET
+  url: "{{baseUrl}}/caja/session/:cajaSessionId"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  params:
+    - name: cajaSessionId
+      value: "{{cajaSessionId}}"
+      type: path
+      description: ID de session de caja
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isDefined
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.usuarioId
+      operator: isDefined
+    - expression: res.body.usuarioId
+      operator: isNumber
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

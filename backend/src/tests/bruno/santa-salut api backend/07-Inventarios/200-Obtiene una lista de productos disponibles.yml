@@ -1,0 +1,49 @@
+info:
+  name: 200-Obtiene una lista de productos disponibles.
+  type: http
+  seq: 5
+  tags:
+    - Inventarios
+
+http:
+  method: GET
+  url: "{{baseUrl}}/inventarios/disponible"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const productos = res.body;
+        console.log('res.body:', res.body);
+        test("prueba contenido", function () {
+            expect(productos,'Se espera un arreglo').to.be.an('array');
+            productos.forEach(item => {
+              expect(item.productoId, 'Falta identificador de producto').to.exist;
+              expect(Number(item.productoId),'Debe ser numero').to.be.a('number')
+              expect(item.nombre, 'Falta nombre').to.exist;
+              expect(item.nombre,'Debe ser string').to.be.a('string')
+              expect(item.fechaVencimiento, 'Falta fechaVencimiento').to.exist;
+              expect(item.precioVenta, 'Falta precioVenta').to.exist;
+              expect(parseFloat(item.precioVenta),'precioVenta debe ser numero').to.be.a('number');
+              expect(item.cantidadDisponible, 'Falta cantidadDisponible').to.exist;
+              expect(Number(item.cantidadDisponible),'cantidadDisponible Debe ser numero').to.be.a('number');
+            });
+        });
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body
+      operator: isArray
+    - expression: res.body.length
+      operator: gte
+      value: "0"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

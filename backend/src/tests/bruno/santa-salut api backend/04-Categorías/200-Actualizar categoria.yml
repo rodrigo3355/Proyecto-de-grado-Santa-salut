@@ -1,0 +1,49 @@
+info:
+  name: 200-Actualizar categoria
+  type: http
+  seq: 3
+  tags:
+    - Categorías
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/categorias/:categoriaId"
+  params:
+    - name: categoriaId
+      value: "{{categoriaId}}"
+      type: path
+      description: ID de la categoria a actualizar
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "ahumado",
+        "descripcion": "producto cárnico proveniente de china"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.nombre
+      operator: isDefined
+    - expression: res.body.nombre
+      operator: isString
+    - expression: res.body.descripcion
+      operator: isDefined
+    - expression: res.body.descripcion
+      operator: isString
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

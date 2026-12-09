@@ -1,0 +1,68 @@
+info:
+  name: 201-Crea un nuevo usuario
+  type: http
+  seq: 2
+  tags:
+    - Usuarios
+
+http:
+  method: POST
+  url: "{{baseUrl}}/usuarios"
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Administradorrrss",
+        "email": "Admin2@salut.br",
+        "password": "Administrador123",
+        "activo": true,
+        "baneado": false,
+        "rolId": {{rolId}}
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const response = res.getBody();
+
+        if (response.id) {
+            bru.setEnvVar("usuarioId", response.id);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.rolId
+      operator: isDefined
+    - expression: res.body.rolId
+      operator: isNumber
+    - expression: res.body.email
+      operator: isDefined
+    - expression: res.body.email
+      operator: isString
+    - expression: res.body.nombre
+      operator: isDefined
+    - expression: res.body.nombre
+      operator: isString
+    - expression: res.body.activo
+      operator: isDefined
+    - expression: res.body.activo
+      operator: isBoolean
+    - expression: res.body.baneado
+      operator: isDefined
+    - expression: res.body.baneado
+      operator: isBoolean
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

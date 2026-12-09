@@ -1,0 +1,54 @@
+info:
+  name: 200-Obtener una venta
+  type: http
+  seq: 3
+  tags:
+    - Ventas
+
+http:
+  method: GET
+  url: "{{baseUrl}}/ventas/:ventaId"
+  params:
+    - name: ventaId
+      value: "{{ventaId}}"
+      type: path
+      description: ID de la venta
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.usuarioNombre
+      operator: isDefined
+    - expression: res.body.usuarioNombre
+      operator: isString
+    - expression: res.body.cajaSessionId
+      operator: isDefined
+    - expression: res.body.cajaSessionId
+      operator: isNumber
+    - expression: res.body.fecha
+      operator: isDefined
+    - expression: res.body.total
+      operator: isDefined
+    - expression: res.body.metodoPago
+      operator: isDefined
+    - expression: res.body.estado
+      operator: isDefined
+    - expression: res.body.metodoPago
+      operator: isDefined
+    - expression: res.body.metodoPago
+      operator: isString
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

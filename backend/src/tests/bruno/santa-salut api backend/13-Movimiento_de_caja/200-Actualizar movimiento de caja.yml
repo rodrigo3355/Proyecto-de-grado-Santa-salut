@@ -1,0 +1,64 @@
+info:
+  name: 200-Actualizar movimiento de caja
+  type: http
+  seq: 3
+  tags:
+    - Movimiento_de_caja
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/movimiento/caja/:movimientoCajaId"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  params:
+    - name: movimientoCajaId
+      value: "{{movimientoCajaId}}"
+      type: path
+      description: ID del movimiento de caja a actualizar
+  body:
+    type: json
+    data: |-
+      {
+        "cajaSessionId": {{cajaSessionId}},
+        "tipo": "Deposito",
+        "monto": 400000,
+        "descripcion": "Deposito de pago adelantado"
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.cajaSessionId
+      operator: isDefined
+    - expression: res.body.cajaSessionId
+      operator: isNumber
+    - expression: res.body.tipo
+      operator: isDefined
+    - expression: res.body.tipo
+      operator: isString
+    - expression: res.body.monto
+      operator: isDefined
+    - expression: res.body.descripcion
+      operator: isDefined
+    - expression: res.body.descripcion
+      operator: isString
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

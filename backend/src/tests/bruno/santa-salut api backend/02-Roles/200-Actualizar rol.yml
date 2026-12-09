@@ -1,0 +1,53 @@
+info:
+  name: 200-Actualizar rol
+  type: http
+  seq: 3
+  tags:
+    - Roles
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/roles/:rolId"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  params:
+    - name: rolId
+      value: "{{rolId}}"
+      type: path
+      description: ID del rol a actualizar
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Administrador2"
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isDefined
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.nombre
+      operator: isDefined
+    - expression: res.body.nombre
+      operator: isString
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,7 @@
+info:
+  name: 10-CajaSession
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

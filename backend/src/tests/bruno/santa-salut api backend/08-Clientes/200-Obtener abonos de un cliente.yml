@@ -1,0 +1,39 @@
+info:
+  name: 200-Obtener abonos de un cliente
+  type: http
+  seq: 6
+  tags:
+    - Clientes
+
+http:
+  method: GET
+  url: "{{baseUrl}}/clientes/:clienteId/abonos"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  params:
+    - name: clienteId
+      value: "{{clienteId}}"
+      type: path
+      description: ID del cliente
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body
+      operator: isArray
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

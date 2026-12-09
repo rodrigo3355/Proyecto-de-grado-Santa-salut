@@ -1,0 +1,50 @@
+info:
+  name: 200-Abonar a deuda
+  type: http
+  seq: 6
+  tags:
+    - Clientes
+
+http:
+  method: POST
+  url: "{{baseUrl}}/clientes/abonar"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  body:
+    type: json
+    data: |-
+      {
+        "clienteId": {{clienteId}},
+        "monto": 100
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.nombre
+      operator: isDefined
+    - expression: res.body.nombre
+      operator: isString
+    - expression: res.body.deuda
+      operator: isDefined
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

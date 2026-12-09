@@ -1,0 +1,149 @@
+put:
+  summary: Actualizar inventario
+  tags:
+    - Inventarios
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: inventarioId
+      in: path
+      required: true
+      description: ID del inventario a actualizar
+      schema:
+        type: integer
+        example: 1
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - productoId
+            - proveedorId
+            - costoUnitario
+            - cantidadInicial
+            - cantidadDisponible
+            - fechaVencimiento
+          properties:
+            productoId:
+              type: integer
+              description: Identificador de producto
+              example: 1
+            proveedorId:
+              type: integer
+              description: Identificador de proveedor
+              example: 1
+            costoUnitario:
+              type: number
+              description: Costo unitario
+              example: 30.4
+            cantidadInicial:
+              type: integer
+              description: Cantidad inicial
+              example: 30
+            cantidadDisponible:
+              type: integer
+              description: Disponibilidad de productos
+              example: 10
+            fechaVencimiento:
+              type: string
+              format: date-time
+              description: fecha de vencimiento
+              example: 2027-04-06T20:11:25.426Z
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                description: identificador de inventario
+                example: 1
+              productoId:
+                type: integer
+                description: Identificador de producto
+                example: 1
+              proveedorId:
+                type: integer
+                description: Identificador de proveedor
+                example: 1
+              costoUnitario:
+                type: number
+                description: Costo unitario
+                example: 30.4
+              cantidadInicial:
+                type: integer
+                description: Cantidad inicial
+                example: 30
+              cantidadDisponible:
+                type: integer
+                description: Disponibilidad de productos
+                example: 10
+              fechaVencimiento:
+                type: string
+                format: date-time
+                description: fecha de vencimiento
+                example: 2027-04-06T20:11:25.426Z
+    '404':
+      description: Inventario no encontrado
+    '400':
+      description: Error de validación
+get:
+  summary: Obtener inventario
+  tags:
+    - Inventarios
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: inventarioId
+      in: path
+      required: true
+      description: ID del inventario
+      schema:
+        type: integer
+        example: 1
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                description: identificador de inventario
+                example: 1
+              productoId:
+                type: integer
+                description: Identificador de producto
+                example: 1
+              proveedorId:
+                type: integer
+                description: Identificador de proveedor
+                example: 1
+              costoUnitario:
+                type: number
+                description: Costo unitario
+                example: 30.4
+              cantidadInicial:
+                type: integer
+                description: Cantidad inicial
+                example: 30
+              cantidadDisponible:
+                type: integer
+                description: Disponibilidad de productos
+                example: 10
+              fechaVencimiento:
+                type: string
+                format: date-time
+                description: fecha de vencimiento
+                example: 2027-04-06T20:11:25.426Z
+    '404':
+      description: Inventario no encontrado
+    '400':
+      description: Error de validación

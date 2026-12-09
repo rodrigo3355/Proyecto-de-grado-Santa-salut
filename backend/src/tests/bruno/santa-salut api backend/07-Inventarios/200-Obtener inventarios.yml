@@ -1,0 +1,27 @@
+info:
+  name: 200-Obtener inventarios
+  type: http
+  seq: 1
+  tags:
+    - Inventarios
+
+http:
+  method: GET
+  url: "{{baseUrl}}/inventarios"
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body
+      operator: isArray
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

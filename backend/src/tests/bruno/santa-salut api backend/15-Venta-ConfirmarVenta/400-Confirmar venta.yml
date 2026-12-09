@@ -1,0 +1,46 @@
+info:
+  name: 400-Confirmar venta
+  type: http
+  seq: 5
+  tags:
+    - Ventas
+  docs: |-
+    Caso negativo autónomo: usa un ID no numérico para que `validateConfirmarVenta`
+    responda 400 con `{error: {Default: [...]}}`. No depende de `11-Ventas/201-Crea una venta.yml`.
+
+http:
+  method: POST
+  url: "{{baseUrl}}/ventas/:ventaId/confirm"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  params:
+    - name: ventaId
+      value: "no-numero"
+      type: path
+      description: ID inválido, no numérico
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.error
+      operator: isDefined
+    - expression: res.body.error.Default
+      operator: isArray
+    - expression: res.body.error.Default
+      operator: isNotEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,111 @@
+get:
+  summary: Obtiene una lista de usuarios
+  tags:
+    - Usuarios
+  security:
+    - bearerAuth: [ ]
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  description: Identificador de usuario
+                  example: 1
+                nombre:
+                  type: string
+                  description: Nombre del usuario
+                  example: Administrador
+                email:
+                  type: string
+                  description: Correo electrónico
+                  example: Admin@salut.br
+                rol:
+                  type: string
+                  description: Nombre del rol
+                  example: Administrador
+                activo:
+                  type: boolean
+                  description: Estado del usuario
+                  example: true
+                baneado:
+                  type: boolean
+                  description: esta baneado el usuario
+                  example: true
+post:
+  summary: Crea un nuevo usuario
+  tags:
+    - Usuarios
+  security:
+    - bearerAuth: [ ]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - nombre
+            - email
+            - password
+            - rolId
+            - activo
+            - baneado
+          properties:
+            nombre:
+              type: string
+              description: Nombre del usuario
+              example: Administrador
+            email:
+              type: string
+              description: Correo electrónico
+              example: Admin@salut.br
+            password:
+              type: string
+              description: Contraseña
+              format: password
+              example: Administrador123
+            rolId:
+              type: integer
+              description: Identificador de rol
+              example: 1
+            activo:
+              type: boolean
+              description: Estado del usuario
+              example: true
+            baneado:
+              type: boolean
+              description: Esta baneado el usuario
+              example: false
+  responses:
+    '201':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                description: identificador de usuario
+                example: 1
+              nombre:
+                type: string
+                description: Nombre del usuario
+                example: Dokuda
+              activo:
+                type: boolean
+                description: Estado del usuario
+                example: true
+              baneado:
+                type: boolean
+                description: Esta baneado el usuario
+                example: false
+    '400':
+      description: error de validación

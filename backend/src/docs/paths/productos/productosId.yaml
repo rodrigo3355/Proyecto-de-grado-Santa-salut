@@ -1,0 +1,115 @@
+put:
+  summary: Actualizar producto
+  tags:
+    - Productos
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: productoId
+      in: path
+      required: true
+      description: ID del caja a actualizar
+      schema:
+        type: integer
+        example: 1
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - categoriaId
+            - nombre
+            - precioVenta
+          properties:
+            categoriaId:
+              type: integer
+              description: Identificador de categoria
+              example: 1
+            nombre:
+              type: string
+              description: Nombre del producto
+              example: carne premium maxima
+            descripcion:
+              type: string
+              description: descripción del producto
+              example: la mejor carne siempre
+            precioVenta:
+              type: number
+              description: precio de venta del producto
+              example: 870000
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                description: identificador de producto
+                example: 1
+              categoriaId:
+                type: integer
+                description: identificador de categoria
+                example: 1
+              nombre:
+                type: string
+                description: Nombre del producto
+                example: carne premium maxima
+              descripcion:
+                type: string
+                description: descripción del producto
+                example: la mejor carne siempre
+              precioVenta:
+                type: number
+                description: precio de venta del producto
+                example: 870000
+get:
+  summary: Obtener producto
+  tags:
+    - Productos
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: productoId
+      in: path
+      required: true
+      description: ID de producto
+      schema:
+        type: integer
+        example: 1
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                description: identificador de producto
+                example: 1
+              categoriaId:
+                type: integer
+                description: identificador de categoria
+                example: 1
+              nombre:
+                type: string
+                description: Nombre del producto
+                example: carne premium maxima
+              descripcion:
+                type: string
+                description: descripción del producto
+                example: la mejor carne siempre
+              precioVenta:
+                type: number
+                description: precio de venta del producto
+                example: 870000
+    '400':
+      description: problema de validación
+    '404':
+      description: no existe producto

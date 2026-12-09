@@ -1,0 +1,103 @@
+put:
+  summary: Actualizar Proveedor
+  tags:
+    - Proveedores
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: proveedorId
+      in: path
+      required: true
+      description: ID del proveedor a actualizar
+      schema:
+        type: integer
+        example: 1
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            nombre:
+              type: string
+              description: Nombre del proveedor
+              example: dokuda
+            ci:
+              type: string
+              description: Cedula de identidad
+              example: 12345678-b
+            telefono:
+              type: string
+              description: Teléfono del proveedor
+              example: "77712345"
+          required:
+            - nombre
+            - ci
+            - telefono
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              nombre:
+                type: string
+                description: Nombre del proveedor
+                example: dokuda
+              ci:
+                type: string
+                description: Cedula de identidad
+                example: 12345678-b
+              telefono:
+                type: string
+                description: Teléfono del proveedor
+                example: "77712345"
+            required:
+              - nombre
+              - ci
+              - telefono
+get:
+  summary: Obtener proveedor
+  tags:
+    - Proveedores
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: proveedorId
+      in: path
+      required: true
+      description: ID del proveedor
+      schema:
+        type: integer
+        example: 1
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              nombre:
+                type: string
+                description: Nombre del proveedor
+                example: dokuda
+              ci:
+                type: string
+                description: Cedula de identidad
+                example: 12345678-b
+              telefono:
+                type: string
+                description: Teléfono del proveedor
+                example: "77712345"
+            required:
+              - nombre
+              - ci
+              - telefono
+    '400':
+      description: problema de validación
+    '404':
+      description: no existe proveedor

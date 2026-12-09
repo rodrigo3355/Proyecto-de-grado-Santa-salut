@@ -1,0 +1,75 @@
+get:
+  summary: Obtener las categorías
+  tags:
+    - Categorías
+  security:
+    - bearerAuth: [ ]
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  example: 1
+                nombre:
+                  type: string
+                  example: ahumado
+                descripcion:
+                  type: string
+                  example: producto ahumado
+              required:
+                - id
+                - nombre
+                - descripcion
+post:
+  summary: Crear una nueva categoria de producto
+  tags:
+    - Categorías
+  security:
+    - bearerAuth: [ ]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - nombre
+          properties:
+            nombre:
+              type: string
+              description: tipo de producto
+              example: ahumado
+            descripcion:
+              type: string
+              description: describe un producto
+              example: producto cárnico proveniente de china
+  responses:
+    '201':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 1
+              nombre:
+                type: string
+                example: ahumado
+              descripcion:
+                type: string
+                example: producto ahumado
+            required:
+              - id
+              - nombre
+              - descripcion
+    '400':
+      description: problema de validación

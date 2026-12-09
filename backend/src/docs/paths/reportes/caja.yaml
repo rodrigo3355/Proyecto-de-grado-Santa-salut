@@ -1,0 +1,57 @@
+get:
+  summary: Obtener información de una caja específica
+  description: Retorna los detalles de una caja incluyendo usuario, rol, sesión y montos
+  tags:
+    - Reportes
+  parameters:
+    - in: path
+      name: cajaId
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+      description: ID de la caja a consultar
+      example: 5
+  responses:
+    '200':
+      description: Caja encontrada exitosamente
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 5
+              nombre:
+                type: string
+                description: Nombre del usuario
+                example: "Juan Pérez"
+              rol:
+                type: string
+                description: Nombre del rol
+                example: "Administrador"
+              fechaApertura:
+                type: string
+                format: date-time
+                example: "2026-05-09T10:30:00Z"
+              montoInicial:
+                type: number
+                format: double
+                example: 1000.00
+              totalIngresos:
+                type: number
+                format: double
+                example: 500.00
+    '400':
+      description: ID de caja inválido
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'
+    '404':
+      description: Caja no encontrada
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'

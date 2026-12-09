@@ -1,0 +1,45 @@
+info:
+  name: 409-Crear una nueva categoria de producto
+  type: http
+  seq: 5
+  tags:
+    - Categorías
+
+http:
+  method: POST
+  url: "{{baseUrl}}/categorias"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "ahumado",
+        "descripcion": "producto cárnico proveniente de china"
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "409"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.error
+      operator: isDefined
+    - expression: res.body.error.Default
+      operator: isArray
+    - expression: res.body.error.Default
+      operator: isNotEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

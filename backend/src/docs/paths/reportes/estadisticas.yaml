@@ -1,0 +1,45 @@
+get:
+  summary: obtener estadísticas generales
+  tags:
+    - Reportes
+  responses:
+    '200':
+      description: Estadísticas obtenidas exitosamente
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              ventasHoy:
+                type: number
+                format: float
+                description: Total de ventas registradas en el día actual (estado pendiente)
+                example: 200.00
+              ventasMes:
+                type: number
+                format: float
+                description: Total acumulado de ventas en el mes en curso
+                example: 500.00
+              clientesDeuda:
+                type: integer
+                description: Número de clientes que actualmente tienen deudas
+                example: 10
+              totalTop:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    nombre:
+                      type: string
+                    ventas:
+                      type: integer
+              ventasDiarias:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    fecha:
+                      type: string
+                      format: date
+                    total:
+                      type: number

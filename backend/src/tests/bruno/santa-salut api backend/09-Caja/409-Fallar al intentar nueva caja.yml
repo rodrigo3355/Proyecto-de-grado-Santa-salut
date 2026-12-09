@@ -1,0 +1,51 @@
+info:
+  name: 409-Fallar al intentar nueva caja
+  type: http
+  seq: 7
+  tags:
+    - Caja
+
+http:
+  method: POST
+  url: "{{baseUrl}}/caja"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  body:
+    type: json
+    data: "{}"
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const response = res.getBody();
+
+        if (response.id) {
+            bru.setEnvVar("cajaId", response.id);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "409"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.error
+      operator: isDefined
+    - expression: "res.body.error.Default[0] "
+      operator: isDefined
+    - expression: "res.body.error.Default[0] "
+      operator: contains
+      value: '"Ya existe la caja"'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

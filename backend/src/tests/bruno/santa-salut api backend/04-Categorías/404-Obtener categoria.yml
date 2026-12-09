@@ -1,0 +1,36 @@
+info:
+  name: 404-Obtener categoria
+  type: http
+  seq: 6
+  tags:
+    - Categorías
+
+http:
+  method: GET
+  url: "{{baseUrl}}/categorias/:categoriaId"
+  params:
+    - name: categoriaId
+      value: "99999"
+      type: path
+      description: ID de la categoria
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "404"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.error
+      operator: isDefined
+    - expression: res.body.error.Default
+      operator: isArray
+    - expression: res.body.error.Default
+      operator: isNotEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

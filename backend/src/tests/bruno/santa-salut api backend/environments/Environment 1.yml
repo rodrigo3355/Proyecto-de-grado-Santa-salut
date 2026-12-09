@@ -1,0 +1,54 @@
+name: Environment 1
+variables:
+  - name: baseUrl
+    value: http://localhost/api
+  - name: categoriaId
+    value:
+      type: number
+      data: "1"
+  - name: cajaSessionId
+    value:
+      type: number
+      data: "1"
+  - name: rolId
+    value:
+      type: number
+      data: "3"
+  - name: usuarioId
+    value:
+      type: number
+      data: "3"
+  - name: proveedorId
+    value:
+      type: number
+      data: "1"
+  - name: productoId
+    value:
+      type: number
+      data: "1"
+  - name: inventarioId
+    value:
+      type: number
+      data: "1"
+  - name: clienteId
+    value:
+      type: number
+      data: "3"
+  - name: cajaId
+    value:
+      type: number
+      data: "1"
+  - name: ventaId
+    value:
+      type: number
+      data: "1"
+  - name: detalleVentaId
+    value:
+      type: number
+      data: "1"
+  - name: movimientoCajaId
+    value:
+      type: number
+      data: "1"
+  - secret: true
+    name: apiKey

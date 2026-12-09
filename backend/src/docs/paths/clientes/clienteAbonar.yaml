@@ -1,0 +1,69 @@
+post:
+  summary: Abonar a deuda
+  tags:
+    - Clientes
+  security:
+    - bearerAuth: [ ]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - clienteId
+            - monto
+          properties:
+            clienteId:
+              type: integer
+              description: Identificador del cliente
+              example: 1
+            monto:
+              type: number
+              format: double
+              description: Monto a abonar a la deuda
+              example: 100
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - nombre
+              - deuda
+            properties:
+              id:
+                type: integer
+                description: Identificador de cliente
+                example: 1
+              nombre:
+                type: string
+                description: Nombre del cliente
+                example: dokuda
+              deuda:
+                type: number
+                format: double
+                description: Monto de deuda actual
+                example: 100
+    '400':
+      description: Error que impide la transacción
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'
+    '404':
+      description: Cliente no encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'
+    '409':
+      description: Conflicto de estado que impida la transacción
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'
+    '500':
+      description: Error interno del servidor

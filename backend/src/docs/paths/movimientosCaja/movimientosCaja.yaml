@@ -1,0 +1,109 @@
+get:
+  summary: Obtener las cajas
+  tags:
+    - Movimiento de caja
+  security:
+    - bearerAuth: [ ]
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              type: object
+              required:
+                - id
+                - cajaSessionId
+                - tipo
+                - monto
+              properties:
+                id:
+                  type: integer
+                  description: Identificador de movimiento de caja
+                  example: 1
+                cajaSessionId:
+                  type: integer
+                  description: Identificador de session de caja
+                  example: 1
+                tipo:
+                  type: string
+                  description: Tipo de movimiento de caja
+                  example: Deposito
+                monto:
+                  type: number
+                  description: Monto
+                  example: 400000
+                descripcion:
+                  type: string
+                  description: descripcion
+                  example: Deposito de pago adelantado
+post:
+  summary: Crear nueva movimiento de caja
+  tags:
+    - Movimiento de caja
+  security:
+    - bearerAuth: [ ]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - cajaSessionId
+            - tipo
+            - monto
+          properties:
+            cajaSessionId:
+              type: integer
+              description: Identificador de session de caja
+              example: 1
+            tipo:
+              type: string
+              description: Tipo de movimiento de caja
+              example: Deposito
+            monto:
+              type: number
+              description: Monto
+              example: 400000
+            descripcion:
+              type: string
+              description: Descripción del movimiento de caja
+              example: Deposito de pago adelantado
+  responses:
+    '201':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - id
+              - cajaSessionId
+              - tipo
+              - monto
+            properties:
+              id:
+                type: integer
+                description: Identificador de movimiento de caja
+                example: 1
+              cajaSessionId:
+                type: integer
+                description: Identificador de session de caja
+                example: 1
+              tipo:
+                type: string
+                description: Tipo de movimiento de caja
+                example: Deposito
+              monto:
+                type: number
+                description: Monto
+                example: 400000
+              descripcion:
+                type: string
+                description: Descripción del movimiento de caja
+                example: Deposito de pago adelantado
+    '400':
+      description: Error de validación

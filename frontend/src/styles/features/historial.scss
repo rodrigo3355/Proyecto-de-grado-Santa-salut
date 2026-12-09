@@ -1,0 +1,274 @@
+@use 'sass:color';
+@use '../variables' as *;
+// src/styles/features/historial.scss
+.historial-page {
+  padding: 0.5rem;
+
+  .page-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: $yellow-primary;
+    display: inline-block;
+    &::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 3px;
+      background: $yellow-primary;
+      margin-top: 4px;
+      border-radius: 3px;
+    }
+  }
+
+  .historial-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba($white-soft, 0.1);
+    padding-bottom: 0.5rem;
+    flex-wrap: wrap;
+
+    button {
+      background: none;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: $white-soft;
+      font-weight: 500;
+      border-radius: 30px;
+      transition: all 0.2s;
+
+      &:hover {
+        color: $white;
+        background: rgba($white, 0.05);
+      }
+
+      &.active {
+        color: $yellow-primary;
+        background: rgba($yellow-primary, 0.1);
+        font-weight: 600;
+      }
+    }
+  }
+
+  .filtros-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: center;
+
+    .search-wrapper {
+      flex: 1;
+      min-width: 200px;
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      .search-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $gray-light;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 0.6rem 2.5rem 0.6rem 2.5rem;
+        background: $bg-section;
+        border: 1.5px solid rgba($white-soft, 0.15);
+        border-radius: 48px;
+        color: $white;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+        &:focus {
+          border-color: $yellow-primary;
+          box-shadow: 0 0 0 3px rgba($yellow-primary, 0.1);
+        }
+      }
+
+      .search-clear {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: $gray-light;
+        font-size: 1rem;
+        cursor: pointer;
+        padding: 4px 6px;
+        border-radius: 50%;
+        transition: all 0.2s;
+        &:hover {
+          color: $white;
+          background: rgba($white, 0.1);
+        }
+      }
+    }
+
+    .date-filters {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: $bg-section;
+      padding: 0.3rem 1rem;
+      border-radius: 48px;
+      border: 1px solid rgba($white-soft, 0.1);
+      flex-wrap: wrap;
+
+      input[type="date"] {
+        background: transparent;
+        border: none;
+        padding: 0.5rem 0;
+        color: $white;
+        font-size: 0.85rem;
+        &:focus {
+          outline: none;
+        }
+        &::-webkit-calendar-picker-indicator {
+          filter: invert(1);
+        }
+      }
+      span {
+        color: $gray-light;
+      }
+      .btn-clear {
+        background: rgba($yellow-primary, 0.1);
+        border: none;
+        border-radius: 30px;
+        padding: 0.2rem 0.8rem;
+        color: $yellow-primary;
+        cursor: pointer;
+        font-size: 0.75rem;
+        transition: all 0.2s;
+        &:hover {
+          background: $yellow-primary;
+          color: $bg-dark;
+        }
+      }
+    }
+  }
+
+  .historial-table-wrapper {
+    animation: fadeIn 0.4s ease;
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid rgba($white-soft, 0.08);
+    background: $bg-card;
+
+    .historial-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+
+      tbody tr.venta-anulada {
+        opacity: 0.6;
+        background: rgba(239, 68, 68, 0.05);
+        td {
+          text-decoration: line-through;
+        }
+      }
+
+      .estado-badge {
+        display: inline-block;
+        padding: 0.15rem 0.6rem;
+        border-radius: 20px;
+        font-size: 0.65rem;
+        font-weight: 600;
+        &.estado-completada {
+          background: rgba(74, 222, 128, 0.15);
+          color: #4ade80;
+        }
+        &.estado-borrador {
+          background: rgba(251, 191, 36, 0.15);
+          color: #fbbf24;
+        }
+        &.estado-anulada {
+          background: rgba(239, 68, 68, 0.15);
+          color: #ef4444;
+        }
+      }
+
+      .ver-detalle-btn {
+        background: rgba($yellow-primary, 0.1);
+        border: none;
+        border-radius: 8px;
+        padding: 0.3rem 0.6rem;
+        cursor: pointer;
+        color: $yellow-primary;
+        transition: all 0.2s;
+        &:hover {
+          background: $yellow-primary;
+          color: $bg-dark;
+        }
+      }
+
+      .anular-btn {
+        background: rgba(239, 68, 68, 0.1);
+        border: none;
+        border-radius: 8px;
+        padding: 0.3rem 0.6rem;
+        cursor: pointer;
+        color: #ef4444;
+        font-size: 0.75rem;
+        margin-left: 0.3rem;
+        transition: all 0.2s;
+        &:hover:not(:disabled) {
+          background: #ef4444;
+          color: white;
+        }
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+
+      .anulada-label {
+        color: #ef4444;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-left: 0.3rem;
+      }
+    }
+  }
+
+  .empty-history {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: $bg-card;
+    border-radius: 16px;
+    span { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+    p { color: $gray-light; font-size: 1rem; }
+  }
+
+  .loading-text {
+    color: $gray-light;
+    text-align: center;
+    padding: 1rem 0;
+  }
+  .error-text {
+    color: #ef4444;
+    text-align: center;
+    padding: 1rem 0;
+  }
+}
+.modal-content {
+    .motivo-input {
+        width: 100%;
+        padding: 0.5rem;
+        border-radius: 8px;
+        background: $bg-section;
+        color: $white;
+        border: 1px solid rgba($white-soft, 0.1);
+        font-family: inherit;
+        &:focus {
+            border-color: $yellow-primary;
+            outline: none;
+        }
+    }
+}

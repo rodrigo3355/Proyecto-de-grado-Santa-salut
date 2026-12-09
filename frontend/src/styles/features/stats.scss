@@ -1,0 +1,344 @@
+@use 'sass:color';
+@use '../variables' as *;
+.stats-page {
+    padding: 0.5rem;
+
+    .page-title {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        color: $yellow-primary;
+        display: inline-block;
+        &::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background: $yellow-primary;
+            margin-top: 4px;
+            border-radius: 3px;
+        }
+    }
+
+    .loading-stats, .error-stats, .empty-stats {
+        text-align: center;
+        padding: 3rem;
+        color: $gray-light;
+        font-size: 1rem;
+        background: $bg-card;
+        border-radius: 16px;
+    }
+    .error-stats { color: #ef4444; }
+
+    .stats-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.2rem;
+        margin-bottom: 2rem;
+        animation: fadeIn 0.5s ease;
+
+        .stat-card {
+            background: $bg-card;
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: $shadow-sm;
+            border-left: 4px solid;
+
+            &:hover {
+                transform: translateY(-6px);
+                box-shadow: $shadow-md;
+            }
+
+            .stat-icon { font-size: 2.2rem; }
+            .stat-info {
+                flex: 1;
+                .stat-label { display: block; font-size: 0.8rem; color: $gray-light; margin-bottom: 0.2rem; }
+                .stat-value { font-size: 1.4rem; font-weight: 700; color: $white; }
+            }
+            &.stat-card-yellow { border-left-color: $yellow-primary; }
+            &.stat-card-blue { border-left-color: #3b82f6; }
+            &.stat-card-red { border-left-color: #ef4444; }
+            &.stat-card-orange { border-left-color: #f97316; }
+        }
+    }
+
+    .stats-chart-section {
+        background: $bg-card;
+        border-radius: 24px;
+        padding: 1.2rem;
+        box-shadow: $shadow-sm;
+        margin-bottom: 2rem;
+        animation: slideUp 0.5s ease;
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+
+            h2 { font-size: 1.2rem; color: $yellow-primary; }
+            .toggle-dias {
+                display: flex;
+                background: $bg-section;
+                border-radius: 40px;
+                padding: 0.2rem;
+                border: 1px solid rgba($white-soft, 0.08);
+
+                button {
+                    background: none;
+                    border: none;
+                    padding: 0.4rem 1.2rem;
+                    border-radius: 30px;
+                    color: $gray-light;
+                    font-size: 0.8rem;
+                    cursor: pointer;
+                    transition: all 0.25s ease;
+                    font-weight: 500;
+                    &:hover { color: $white; }
+                    &.active {
+                        background: $yellow-primary;
+                        color: $bg-dark;
+                        font-weight: 600;
+                        box-shadow: 0 4px 12px rgba($yellow-primary, 0.3);
+                    }
+                }
+            }
+        }
+    }
+
+    .stats-chart-card {
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+
+            .chart-titles {
+                display: flex;
+                align-items: baseline;
+                gap: 0.8rem;
+                h3 { font-size: 1rem; color: $white-soft; }
+                .chart-total { font-size: 0.85rem; color: $yellow-primary; font-weight: 600; }
+            }
+            .chart-tendencia {
+                display: flex;
+                align-items: center;
+                gap: 0.3rem;
+                padding: 0.2rem 0.8rem;
+                border-radius: 30px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                &.positiva { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
+                &.negativa { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+                &.neutral { background: rgba($yellow-primary, 0.15); color: $yellow-primary; }
+            }
+        }
+
+        .chart-container {
+            position: relative;
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 0.5rem;
+
+            .chart-grid-lines {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                .grid-line {
+                    position: absolute;
+                    left: 0;
+                    width: 100%;
+                    border-top: 1px dashed rgba($white-soft, 0.06);
+                    color: $gray-light;
+                    font-size: 0.55rem;
+                    padding-left: 4px;
+                    &:nth-child(1) { bottom: 0; }
+                    &:nth-child(2) { bottom: 50%; }
+                    &:nth-child(3) { bottom: 100%; }
+                }
+            }
+
+            .chart-bars {
+                display: flex;
+                align-items: flex-end;
+                gap: 0.3rem;
+                height: 100%;
+                width: 100%;
+                position: relative;
+                z-index: 1;
+
+                .bar-wrapper {
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 0.3rem;
+                    height: 100%;
+                    justify-content: flex-end;
+
+                    .bar {
+                        width: 100%;
+                        max-width: 30px;
+                        min-height: 4px;
+                        background: linear-gradient(180deg, $yellow-primary, color.adjust($yellow-primary, $lightness: -15%));
+                        border-radius: 6px 6px 2px 2px;
+                        transition: height 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1), background 0.3s;
+                        position: relative;
+                        &:hover {
+                            background: color.adjust($yellow-primary, $lightness: 10%);
+                            transform: scaleY(1.02);
+                            transform-origin: bottom;
+                        }
+                        .bar-value {
+                            position: absolute;
+                            top: -18px;
+                            left: 50%;
+                            transform: translateX(-50%);
+                            font-size: 0.6rem;
+                            color: $gray-light;
+                            background: rgba(0,0,0,0.6);
+                            padding: 0 4px;
+                            border-radius: 4px;
+                            white-space: nowrap;
+                            opacity: 0;
+                            transition: opacity 0.3s;
+                        }
+                        &:hover .bar-value { opacity: 1; }
+                    }
+                    .bar-label { font-size: 0.6rem; color: $gray-light; text-align: center; }
+                }
+            }
+        }
+
+        .chart-footer {
+            margin-top: 0.8rem;
+            text-align: right;
+            font-size: 0.65rem;
+            color: $gray-light;
+            border-top: 1px solid rgba($white-soft, 0.05);
+            padding-top: 0.6rem;
+        }
+    }
+
+    .stats-chart-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 1rem;
+        color: $gray-light;
+        svg { color: $gray-light; margin-bottom: 0.5rem; }
+        p { font-size: 0.9rem; }
+    }
+
+    .stats-top-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-top: 0.5rem;
+        @media (max-width: 768px) { grid-template-columns: 1fr; }
+    }
+
+    .stats-top-card {
+        background: $bg-card;
+        border-radius: 24px;
+        padding: 1.2rem;
+        box-shadow: $shadow-sm;
+        transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        animation: slideUp 0.6s ease;
+        &:hover {
+            box-shadow: $shadow-md;
+            transform: translateY(-4px);
+        }
+
+        h3 {
+            font-size: 1rem;
+            color: $yellow-primary;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            .badge-count {
+                font-size: 0.7rem;
+                background: rgba($yellow-primary, 0.1);
+                color: $yellow-primary;
+                padding: 0.1rem 0.6rem;
+                border-radius: 30px;
+                font-weight: 600;
+            }
+        }
+
+        .empty-message {
+            color: $gray-light;
+            text-align: center;
+            padding: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .top-products-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+
+            .top-product-item {
+                display: grid;
+                grid-template-columns: 30px 1fr 60px;
+                align-items: center;
+                gap: 0.5rem;
+
+                .product-rank {
+                    .rank-badge {
+                        display: inline-block;
+                        width: 26px;
+                        height: 26px;
+                        border-radius: 50%;
+                        text-align: center;
+                        line-height: 26px;
+                        font-size: 0.65rem;
+                        font-weight: 700;
+                        background: rgba($white-soft, 0.05);
+                        color: $gray-light;
+                        &.rank-1 { background: $yellow-primary; color: $bg-dark; }
+                        &.rank-2 { background: rgba(180, 180, 180, 0.3); color: $white; }
+                        &.rank-3 { background: rgba(160, 120, 80, 0.3); color: $white; }
+                        &.rank-other { background: rgba($white-soft, 0.05); color: $gray-light; }
+                    }
+                }
+
+                .product-info {
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 0.85rem;
+                    .product-name { color: $white-soft; }
+                    .product-sales { color: $yellow-primary; font-weight: 500; }
+                }
+
+                .product-bar-bg {
+                    grid-column: 1 / -1;
+                    background: rgba($white-soft, 0.06);
+                    border-radius: 20px;
+                    overflow: hidden;
+                    height: 4px;
+                    .product-bar {
+                        height: 100%;
+                        border-radius: 20px;
+                        transition: width 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+                        background: rgba($yellow-primary, 0.3);
+                        &.top { background: $yellow-primary; }
+                        &.other { background: rgba($yellow-primary, 0.2); }
+                    }
+                }
+            }
+        }
+    }
+}

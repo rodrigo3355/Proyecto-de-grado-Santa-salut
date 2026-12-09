@@ -1,0 +1,25 @@
+post:
+  summary: Confirmar venta
+  tags:
+    - Ventas
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: ventaId
+      in: path
+      required: true
+      description: ID de la venta
+      schema:
+        type: integer
+        example: 1
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              ok:
+                type: boolean
+                example: true

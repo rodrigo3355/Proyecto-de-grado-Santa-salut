@@ -1,0 +1,58 @@
+info:
+  name: 200-Iniciar session.
+  type: http
+  seq: 1
+  tags:
+    - Auth
+  docs: |-
+    El backend debe estar arrancado con `SECRET_KEY`; sin esa variable
+    `authController.js` y `authFilter.js` fallan al importarse. Esta petición
+    guarda el JWT en `apiKey` y la colección lo envía como cabecera `x-auth`.
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/login"
+  body:
+    type: json
+    data: |-
+      {
+        "email": {{email}},
+        "password": {{password}}
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: email
+      value: '"dokuda@salut.bo"'
+    - name: password
+      value: '"dokuda123"'
+  scripts:
+    - type: after-response
+      code: |-
+        const response = res.getBody();
+
+        if (response.token) {
+            bru.setEnvVar("apiKey", response.token);
+        }
+
+        if (res.getStatus() !== 200) {
+          console.error("Autentificación fallida — Se detiene la ejecución.");
+          bru.runner.stopExecution();
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.token
+      operator: isNotEmpty
+    - expression: res.body.token
+      operator: isString
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

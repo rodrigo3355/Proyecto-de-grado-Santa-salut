@@ -1,0 +1,49 @@
+name: santa_salut_prod
+x-postgresql_env: &postgresql_env
+  env_file:
+    - path: ./env/postgresql.env
+services:
+  nginx:
+    build:
+      context: ..
+      dockerfile: docker/frontend/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - express
+    env_file:
+      - path: ./env/nginx.env
+    volumes:
+      - certs_data:/etc/nginx/certs
+  express:
+    build:
+      context: ..
+      dockerfile: docker/backend/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - path: ./env/express.env
+    depends_on:
+      postgresql:
+        condition: service_healthy
+  postgresql:
+      build:
+        context: ..
+        dockerfile: docker/db/Dockerfile
+      restart: unless-stopped
+      # main.sql crea santa_salut: el entrypoint debe arrancar contra postgres.
+      environment:
+        POSTGRES_DB: postgres
+      healthcheck:
+        test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d santa_salut" ]
+        interval: 5s
+        timeout: 3s
+        retries: 20
+      <<: *postgresql_env
+      volumes:
+        - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
+  certs_data:

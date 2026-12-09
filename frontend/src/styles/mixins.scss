@@ -1,0 +1,40 @@
+@use './variables' as *;
+@use 'sass:color';
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin glass {
+  background: rgba(28, 28, 30, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,193,7,0.2);
+}
+
+@mixin card-hover {
+  transition: transform $transition-normal, box-shadow $transition-normal;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+  }
+}
+
+@mixin responsive($breakpoint) {
+  @if $breakpoint == mobile {
+    @media (max-width: #{$breakpoint-mobile - 1px}) { @content; }
+  }
+  @if $breakpoint == tablet {
+    @media (max-width: #{$breakpoint-tablet - 1px}) { @content; }
+  }
+}
+
+@mixin search-input {
+  .search-wrapper {
+    flex: 1; max-width: 400px; position: relative; display: flex; align-items: center;
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: $gray-light; pointer-events: none; z-index: 1; }
+    .search-input { width: 100%; padding: 0.7rem 2.5rem; background: $bg-section; border: 1.5px solid rgba($white-soft, 0.15); border-radius: 48px; color: $white; outline: none; &:focus { border-color: $yellow-primary; box-shadow: 0 0 0 3px rgba($yellow-primary, 0.15); } &::placeholder { color: $gray-light; } }
+    .search-clear { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: $gray-light; cursor: pointer; padding: 4px; }
+  }
+}

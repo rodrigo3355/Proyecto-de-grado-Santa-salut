@@ -1,0 +1,39 @@
+get:
+  summary: Obtener sesión de caja activa (o crea una automáticamente)
+  tags:
+    - Caja Session
+  security:
+    - bearerAuth: [ ]
+  responses:
+    '200':
+      description: Sesión activa encontrada o creada
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                description: Identificador de la sesión
+                example: 1
+              usuarioId:
+                type: string
+                description: Nombre del usuario (JOIN, workaround)
+                example: Juan Perez
+              cajaId:
+                type: integer
+                description: ID de la caja
+                example: 1
+              estado:
+                type: string
+                description: Estado de la sesión
+                example: Abierto
+              montoInicial:
+                type: number
+                description: Monto inicial
+                example: 0
+              fechaApertura:
+                type: string
+                format: date-time
+                description: Fecha de apertura
+                example: 2026-06-17T10:00:00Z

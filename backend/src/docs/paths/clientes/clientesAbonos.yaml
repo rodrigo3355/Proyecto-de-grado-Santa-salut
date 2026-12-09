@@ -1,0 +1,53 @@
+get:
+  summary: Obtener historial de abonos y cargos de un cliente
+  tags:
+    - Clientes
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: clienteId
+      in: path
+      required: true
+      description: ID del cliente
+      schema:
+        type: integer
+        minimum: 1
+  responses:
+    '200':
+      description: Lista de movimientos
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              type: object
+              required:
+                - id
+                - abono
+                - tipo
+                - fecha
+              properties:
+                id:
+                  type: integer
+                abono:
+                  type: number
+                  format: double
+                tipo:
+                  type: string
+                  enum: [Abono, Cargo]
+                fecha:
+                  type: string
+                  format: date-time
+    '400':
+      description: ID de cliente inválido
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'
+    '404':
+      description: Cliente no encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'
+

@@ -1,0 +1,60 @@
+info:
+  name: 201-Crear nueva session de caja
+  type: http
+  seq: 1
+  tags:
+    - Caja_Session
+
+http:
+  method: POST
+  url: "{{baseUrl}}/caja/session"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  body:
+    type: json
+    data: |-
+      {
+        "cajaId": {{cajaId}},
+        "montoInicial": 1,
+        "fechaApertura": "2026-04-04 23:37:40.352402 +00:00"
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const response = res.getBody();
+
+        if (response.id) {
+            bru.setEnvVar("cajaSessionId", response.id);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.cajaId
+      operator: isDefined
+    - expression: res.body.cajaId
+      operator: isNumber
+    - expression: res.body.montoInicial
+      operator: isDefined
+    - expression: res.body.fechaApertura
+      operator: isDefined
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

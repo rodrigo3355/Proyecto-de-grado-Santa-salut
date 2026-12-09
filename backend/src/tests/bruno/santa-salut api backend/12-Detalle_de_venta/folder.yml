@@ -1,0 +1,7 @@
+info:
+  name: 12-Detalle_de_venta
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

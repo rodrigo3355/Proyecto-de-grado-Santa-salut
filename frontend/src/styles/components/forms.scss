@@ -1,0 +1,58 @@
+@use '../variables' as *;
+@use 'sass:color';
+
+.form-group {
+  margin-bottom: 1.2rem;
+
+  label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: $white-soft;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: $bg-dark;
+    border: 1.5px solid rgba($white-soft, 0.15);
+    border-radius: 16px;
+    color: $white;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $yellow-primary;
+      box-shadow: 0 0 0 3px rgba($yellow-primary, 0.2);
+      background: color.adjust($bg-dark, $lightness: 3%);
+    }
+
+    &::placeholder {
+      color: $gray-light;
+      font-size: 0.85rem;
+    }
+  }
+
+  select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23D1D1D1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+  }
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0;
+  
+  &.two-cols {
+    .form-group {
+      flex: 1;
+    }
+  }
+}

@@ -1,0 +1,45 @@
+info:
+  name: 200-Obtener caja
+  type: http
+  seq: 4
+  tags:
+    - Caja
+
+http:
+  method: GET
+  url: "{{baseUrl}}/caja/:cajaId"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  params:
+    - name: cajaId
+      value: "{{cajaId}}"
+      type: path
+      description: ID del caja
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.usuarioId
+      operator: isDefined
+    - expression: res.body.usuarioId
+      operator: isNumber
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

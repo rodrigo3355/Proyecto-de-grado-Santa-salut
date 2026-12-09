@@ -1,0 +1,15 @@
+ErrorResponse:
+  type: object
+  required:
+    - error
+  properties:
+    error:
+      type: object
+      additionalProperties:
+        type: array
+        items:
+          type: string
+      description: Clave de campo para errores Joi; `Default` para el resto.
+      example:
+        Default:
+          - Mensaje de error

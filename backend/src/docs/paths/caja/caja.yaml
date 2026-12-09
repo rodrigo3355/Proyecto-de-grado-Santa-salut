@@ -1,0 +1,52 @@
+get:
+  summary: Obtener todas las cajas
+  tags:
+    - Caja
+  security:
+    - bearerAuth: [ ]
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              type: object
+              required:
+                - id
+                - usuarioId
+              properties:
+                id:
+                  type: integer
+                  description: Identificador de caja
+                  example: 1
+                usuarioId:
+                  type: integer
+                  description: Identificador de usuario
+                  example: 1
+post:
+  summary: Crear nueva caja
+  tags:
+    - Caja
+  security:
+    - bearerAuth: [ ]
+  responses:
+    '201':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - id
+              - usuario_id
+            properties:
+              id:
+                type: integer
+                description: Identificador de caja
+                example: 1
+              usuarioId:
+                type: integer
+                description: Identificador de usuario
+                example: 1

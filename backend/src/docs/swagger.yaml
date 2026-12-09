@@ -1,0 +1,91 @@
+openapi: 3.0.0
+info:
+  title: santa-salut api backend
+  description: API de documentación
+  version: 1.0.0
+servers:
+  - url: /api
+components:
+  securitySchemes:
+    bearerAuth:
+      $ref: './components/securitySchemes.yaml#/bearerAuth'
+  schemas:
+    ErrorResponse:
+      $ref: './components/error.yaml#/ErrorResponse'
+security:
+  - bearerAuth: [ ]
+paths:
+  /auth/login:
+    $ref: './paths/auth.yaml#/login'
+  /caja:
+    $ref: './paths/caja/caja.yaml'
+  /caja/{cajaId}:
+    $ref: './paths/caja/cajaId.yaml'
+  /categorias:
+    $ref: './paths/categorias/categorias.yaml'
+  /categorias/{categoriaId}:
+    $ref: './paths/categorias/categoriasId.yaml'
+  /detalleVentas:
+    $ref: './paths/detalleVentas/detalleVentas.yaml'
+  /detalleVentas/{detalleVentaId}:
+    $ref: './paths/detalleVentas/detalleVentasId.yaml'
+  /inventarios:
+    $ref: './paths/inventarios/inventarios.yaml'
+  /inventarios/{inventarioId}:
+    $ref: './paths/inventarios/inventariosId.yaml'
+  /inventarios/disponible:
+    $ref: './paths/inventarios/inventariosDisponible.yaml'
+  /movimiento/caja:
+    $ref: './paths/movimientosCaja/movimientosCaja.yaml'
+  /movimiento/caja/{movimientoCajaId}:
+    $ref: './paths/movimientosCaja/movimientosCajaId.yaml'
+  /productos:
+    $ref: './paths/productos/productos.yaml'
+  /productos/{productoId}:
+    $ref: './paths/productos/productosId.yaml'
+  /roles:
+    $ref: './paths/roles/roles.yaml'
+  /roles/{rolId}:
+    $ref: './paths/roles/rolesId.yaml'
+  /usuarios:
+    $ref: './paths/usuarios/usuarios.yaml'
+  /usuarios/{usuarioId}:
+    $ref: './paths/usuarios/usuariosId.yaml'
+  /ventas:
+    $ref: './paths/ventas/ventas.yaml'
+  /ventas/{ventaId}:
+    $ref: './paths/ventas/ventasId.yaml'
+  /ventas/{ventaId}/confirm:
+    $ref: './paths/ventas/ventasConfirm.yaml'
+  /reportes/estadisticas:
+    $ref: './paths/reportes/estadisticas.yaml'
+  /reportes/caja/{cajaId}:
+    $ref: './paths/reportes/caja.yaml'
+  /reportes/ventas-ultimos-dias:
+    $ref: './paths/reportes/ultimosdias.yaml'
+  /clientes:
+    $ref: './paths/clientes/clientes.yaml'
+  /clientes/{clienteId}:
+    $ref: './paths/clientes/clientesId.yaml'
+  /clientes/abonar:
+    $ref: './paths/clientes/clienteAbonar.yaml'
+  /clientes/cargar-deuda:
+    $ref: './paths/clientes/clienteCargarDeuda.yaml'
+  /clientes/{clienteId}/abonos:
+    $ref: './paths/clientes/clientesAbonos.yaml'
+  /proveedores:
+    $ref: './paths/proveedores/proveedores.yaml'
+  /proveedores/{proveedorId}:
+    $ref: './paths/proveedores/proveedoresId.yaml'
+  /caja/session:
+    $ref: './paths/cajaSession/cajaSession.yaml'
+  /caja/session/activa:
+    $ref: './paths/cajaSession/cajaSessionActiva.yaml'
+  /caja/session/{cajaSessionId}:
+    $ref: './paths/cajaSession/cajaSessionId.yaml'
+  /caja/session/{cajaSessionId}/cerrar:
+    $ref: './paths/cajaSession/cajaSessionCerrar.yaml'
+  /auditoria:
+    $ref: './paths/auditoria.yaml'
+  /ventas/{ventaId}/anular:
+    $ref: './paths/ventas/ventasAnular.yaml'

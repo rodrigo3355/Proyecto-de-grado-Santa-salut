@@ -1,0 +1,7 @@
+info:
+  name: 13-Movimiento_de_caja
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

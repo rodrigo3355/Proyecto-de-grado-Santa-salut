@@ -1,0 +1,63 @@
+get:
+  summary: Obtener lista de auditoría
+  tags:
+    - Auditoría
+  parameters:
+    - name: pagina
+      in: query
+      required: false
+      description: Página solicitada
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    - name: limite
+      in: query
+      required: false
+      description: Registros por página
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 1000
+        default: 200
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+              - total
+              - pagina
+              - limite
+            properties:
+              data:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    usuario:
+                      type: string
+                    ip:
+                      type: string
+                    accion:
+                      type: string
+                    fecha:
+                      type: string
+                      format: date-time
+              total:
+                type: integer
+              pagina:
+                type: integer
+              limite:
+                type: integer
+    '400':
+      description: problema de validación
+      content:
+        application/json:
+          schema:
+            $ref: '../components/error.yaml#/ErrorResponse'

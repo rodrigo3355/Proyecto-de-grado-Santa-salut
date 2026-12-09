@@ -1,0 +1,29 @@
+// Paleta de colores
+$bg-dark: #0F0F10;
+$bg-section: #1C1C1E;
+$bg-card: #2A2A2D;
+
+$yellow-primary: #FFC107;
+$yellow-hover: #FFB300;
+$yellow-soft: #FFD54F;
+
+$white: #FFFFFF;
+$white-soft: #D1D1D1;
+$gray-light: #9E9E9E;
+
+// Bordes y sombras
+$border-yellow: 1px solid $yellow-primary;
+$border-white-soft: 1px solid $white-soft;
+$shadow-sm: 0 4px 12px rgba(0,0,0,0.3);
+$shadow-md: 0 8px 24px rgba(0,0,0,0.4);
+$shadow-lg: 0 12px 36px rgba(0,0,0,0.5);
+$glow-yellow: 0 0 8px rgba(255,193,7,0.4);
+
+// Transiciones
+$transition-fast: 0.15s ease;
+$transition-normal: 0.25s ease;
+$transition-slow: 0.4s ease;
+
+// Breakpoints
+$breakpoint-mobile: 768px;
+$breakpoint-tablet: 1024px;

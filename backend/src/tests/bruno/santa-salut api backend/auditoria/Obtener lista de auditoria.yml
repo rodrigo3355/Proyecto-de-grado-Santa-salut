@@ -1,0 +1,34 @@
+info:
+  name: Obtener lista de auditoria
+  type: http
+  seq: 1
+  docs: |-
+    Requiere `x-auth`: la colección hereda la API key de `apiKey`, que se obtiene
+    con `01-Auth/200-Iniciar session.yml`.
+
+http:
+  method: GET
+  url: "{{baseUrl}}/auditoria/"
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.data
+      operator: isArray
+    - expression: res.body.total
+      operator: isNumber
+    - expression: res.body.pagina
+      operator: isNumber
+    - expression: res.body.limite
+      operator: isNumber
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

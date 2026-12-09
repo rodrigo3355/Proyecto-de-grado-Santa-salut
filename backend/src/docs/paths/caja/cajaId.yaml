@@ -1,0 +1,90 @@
+put:
+  summary: Actualizar caja
+  tags:
+    - Caja
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: cajaId
+      in: path
+      required: true
+      description: ID de la caja a actualizar
+      schema:
+        type: integer
+        example: 123
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - id
+              - usuarioId
+            properties:
+              id:
+                type: integer
+                description: Identificador de caja
+                example: 1
+              usuarioId:
+                type: integer
+                description: Identificador de usuario
+                example: 1
+    '400':
+      description: problema de validación
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'
+    '404':
+      description: no existe caja
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'
+get:
+  summary: Obtener caja
+  tags:
+    - Caja
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: cajaId
+      in: path
+      required: true
+      description: ID de la caja
+      schema:
+        type: integer
+        example: 123
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - id
+              - usuarioId
+            properties:
+              id:
+                type: integer
+                description: Identificador de caja
+                example: 1
+              usuarioId:
+                type: integer
+                description: Identificador de usuario
+                example: 1
+    '400':
+      description: problema de validación
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'
+    '404':
+      description: no existe caja
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/error.yaml#/ErrorResponse'

@@ -1,0 +1,77 @@
+@use 'sass:color';
+@use '../variables' as *;
+@use '../mixins' as *;
+@include search-input;
+
+// src/styles/features/proveedores.scss
+.proveedores-page {
+  padding: 0.5rem;
+
+  .page-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: $yellow-primary;
+    display: inline-block;
+    &::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 3px;
+      background: $yellow-primary;
+      margin-top: 4px;
+      border-radius: 3px;
+    }
+  }
+
+  .proveedores-header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    .btn {
+      padding: 0.6rem 1.5rem;
+    }
+  }
+
+  .proveedores-table-wrapper {
+    animation: fadeIn 0.5s ease;
+
+    .table-header-info {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 0.75rem;
+      .proveedores-count {
+        font-size: 0.8rem;
+        color: $gray-light;
+      }
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid rgba($white-soft, 0.08);
+    }
+
+    .proveedores-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: $bg-card;
+      font-size: 0.9rem;
+
+
+    }
+  }
+
+  .empty-table-message {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: $bg-card;
+    border-radius: 16px;
+    border: 1px solid rgba($white-soft, 0.08);
+    span { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+    p { color: $gray-light; font-size: 1rem; }
+  }
+}

@@ -1,0 +1,13 @@
+meta {
+  name: santa-salut api backend
+}
+
+auth {
+  mode: apikey
+}
+
+auth:apikey {
+  key: x-auth
+  value: {{apiKey}}
+  placement: header
+}

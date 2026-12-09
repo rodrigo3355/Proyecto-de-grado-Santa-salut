@@ -1,0 +1,59 @@
+info:
+  name: 201-Crea una venta
+  type: http
+  seq: 1
+  tags:
+    - Ventas
+
+http:
+  method: POST
+  url: "{{baseUrl}}/ventas"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  body:
+    type: json
+    data: |-
+      {
+        "clienteId": {{clienteId}},
+        "cajaSessionId": {{cajaSessionId}},
+        "fecha": "2026-03-30 21:09:49.047000 +00:00",
+        "metodoPago": "Efectivo"
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const response = res.getBody();
+
+        if (response.id) {
+            bru.setEnvVar("ventaId", response.id);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.cajaSessionId
+      operator: isDefined
+    - expression: res.body.cajaSessionId
+      operator: isNumber
+    - expression: res.body.fecha
+      operator: isDefined
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

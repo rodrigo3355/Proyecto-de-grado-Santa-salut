@@ -1,0 +1,37 @@
+info:
+  name: 200-Confirmar venta
+  type: http
+  seq: 5
+  tags:
+    - Ventas
+
+http:
+  method: POST
+  url: "{{baseUrl}}/ventas/:ventaId/confirm"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  params:
+    - name: ventaId
+      value: "{{ventaId}}"
+      type: path
+      description: ID de la venta
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

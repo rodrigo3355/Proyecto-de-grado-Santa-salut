@@ -1,0 +1,75 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-content {
+  background: $bg-section;
+  border-radius: 32px;
+  width: 90%;
+  max-width: 550px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba($yellow-primary, 0.2);
+  animation: slideUp 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  overflow: hidden;
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid rgba($white-soft, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+    
+    h2 {
+      color: $yellow-primary;
+      font-size: 1.4rem;
+      margin: 0;
+    }
+    
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: $white-soft;
+      transition: color 0.2s;
+      line-height: 1;
+      &:hover {
+        color: $yellow-primary;
+      }
+    }
+  }
+
+  form {
+    padding: 1.5rem;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba($white-soft, 0.1);
+  }
+}
+.producto-modal {
+  max-width: 650px; // o menos si quieres
+  .form-group {
+    margin-bottom: 0.8rem; // reducir espacio entre campos
+  }
+  textarea {
+    min-height: 60px; // reducir altura de textarea
+  }
+}

@@ -1,0 +1,93 @@
+put:
+  summary: Actualizar categoria
+  tags:
+    - Categorías
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: categoriaId
+      in: path
+      required: true
+      description: ID de la categoria a actualizar
+      schema:
+        type: integer
+        example: 1
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - nombre
+          properties:
+            nombre:
+              type: string
+              description: tipo de producto
+              example: ahumado
+            descripcion:
+              type: string
+              description: describe un producto
+              example: producto cárnico proveniente de china
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 1
+              nombre:
+                type: string
+                example: ahumado
+              descripcion:
+                type: string
+                example: producto ahumado
+            required:
+              - id
+              - nombre
+              - descripcion
+    '400':
+      description: problema de validación
+get:
+  summary: Obtener categoria
+  tags:
+    - Categorías
+  security:
+    - bearerAuth: [ ]
+  parameters:
+    - name: categoriaId
+      in: path
+      required: true
+      description: ID de la categoria
+      schema:
+        type: integer
+        example: 1
+  responses:
+    '200':
+      description: correcto
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 1
+              nombre:
+                type: string
+                example: ahumado
+              descripcion:
+                type: string
+                example: producto ahumado
+            required:
+              - id
+              - nombre
+              - descripcion
+    '400':
+      description: problema de validación
+    '404':
+      description: no existe categoria

@@ -1,0 +1,68 @@
+info:
+  name: 200-Actualizar detalle de venta
+  type: http
+  seq: 3
+  tags:
+    - Detalle_de_venta
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/detalleVentas/:detalleVentaId"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  params:
+    - name: detalleVentaId
+      value: "{{detalleVentaId}}"
+      type: path
+      description: ID del detalle de venta a actualizar
+  body:
+    type: json
+    data: |-
+      {
+        "ventaId": {{ventaId}},
+        "productoId": {{productoId}},
+        "inventarioId": {{inventarioId}},
+        "cantidad": 2
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.id
+      operator: isDefined
+    - expression: res.body.id
+      operator: isNumber
+    - expression: res.body.ventaId
+      operator: isDefined
+    - expression: res.body.ventaId
+      operator: isNumber
+    - expression: res.body.productoId
+      operator: isDefined
+    - expression: res.body.productoId
+      operator: isNumber
+    - expression: res.body.inventarioId
+      operator: isDefined
+    - expression: res.body.inventarioId
+      operator: isNumber
+    - expression: res.body.cantidad
+      operator: isDefined
+    - expression: res.body.cantidad
+      operator: isNumber
+    - expression: res.body.precioUnitario
+      operator: isDefined
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

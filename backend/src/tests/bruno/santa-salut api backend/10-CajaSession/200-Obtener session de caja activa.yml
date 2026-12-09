@@ -1,0 +1,25 @@
+info:
+  name: 200-Obtener session de caja activa
+  type: http
+  seq: 6
+  tags:
+    - Caja_Session
+
+http:
+  method: GET
+  url: "{{baseUrl}}/caja/session/activa"
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isDefined
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

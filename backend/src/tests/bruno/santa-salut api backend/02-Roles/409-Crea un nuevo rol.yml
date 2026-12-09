@@ -1,0 +1,54 @@
+info:
+  name: 409-Crea un nuevo rol
+  type: http
+  seq: 5
+  tags:
+    - Roles
+
+http:
+  method: POST
+  url: "{{baseUrl}}/roles"
+  headers:
+    - name: x-auth
+      value: "{{apiKey}}"
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Administrador2"
+      }
+  auth:
+    type: apikey
+    key: x-auth
+    value: "{{apiKey}}"
+    placement: header
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const response = res.getBody();
+
+        if (response.id) {
+            bru.setEnvVar("roleId", response.id);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "409"
+    - expression: res.body
+      operator: isDefined
+    - expression: res.body
+      operator: isJson
+    - expression: res.body.error
+      operator: isDefined
+    - expression: res.body.error.Default
+      operator: isArray
+    - expression: res.body.error.Default
+      operator: isNotEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
